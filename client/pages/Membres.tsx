@@ -9,13 +9,13 @@ export default function Membres() {
     <MainLayout>
       <section className="mx-auto max-w-4xl p-6">
         <div className="rounded-lg bg-white p-6 shadow">
-          <h1 className="text-2xl font-bold mb-2">Espace Membres</h1>
-          <p className="text-sm text-slate-600 mb-4">Vos évaluations et informations personnelles.</p>
+          <h1 className="text-2xl font-bold mb-2">{t('member_space')}</h1>
+          <p className="text-sm text-slate-600 mb-4">{t('member_space_desc')}</p>
 
           <div className="grid gap-4">
-            <div className="p-4 border rounded">Liste des évaluations (exemple)</div>
-            <div className="p-4 border rounded">Historique des présences</div>
-            <div className="p-4 border rounded">Documents</div>
+            <div className="p-4 border rounded">{t('evaluations_list')}</div>
+            <div className="p-4 border rounded">{t('attendance_history')}</div>
+            <div className="p-4 border rounded">{t('documents')}</div>
           </div>
         </div>
 
@@ -24,9 +24,9 @@ export default function Membres() {
           <div className="flex flex-col items-end gap-2">
             {open && (
               <div className="w-56 p-3 bg-white rounded shadow-lg">
-                <button className="w-full text-left px-3 py-2 rounded hover:bg-violet-50">Mes évaluations</button>
-                <button className="w-full text-left px-3 py-2 rounded hover:bg-violet-50">Mes activités</button>
-                <button className="w-full text-left px-3 py-2 rounded hover:bg-violet-50">Support</button>
+                <button className="w-full text-left px-3 py-2 rounded hover:bg-violet-50">{t('my_evaluations')}</button>
+                <button className="w-full text-left px-3 py-2 rounded hover:bg-violet-50">{t('my_activities')}</button>
+                <button className="w-full text-left px-3 py-2 rounded hover:bg-violet-50">{t('support')}</button>
               </div>
             )}
             <button onClick={() => setOpen((s) => !s)} className="bg-violet-600 text-white rounded-full p-4 shadow-lg hover:bg-violet-700">
