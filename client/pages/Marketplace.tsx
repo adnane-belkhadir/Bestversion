@@ -1,4 +1,5 @@
 import MainLayout from "@/components/layout/MainLayout";
+import { t } from "@/lib/i18n";
 
 export default function Marketplace() {
   return (
