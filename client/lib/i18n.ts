@@ -239,7 +239,17 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     november: 'نوفمبر',
     december: 'ديسمبر',
     member_desc: 'الوصول إلى موارد وأنشطة الكشافة',
-    chef_desc: 'إدارة الفريق والتحقق من التقارير والإشراف'
+    chef_desc: 'إدارة الفريق والتحقق من التقارير والإشراف',
+    select_category: 'اختر فئتك للوصول إلى مساحتك الشخصية',
+    category_label: 'فئة {label}',
+    member_space: 'مساحة الأعضاء',
+    member_space_desc: 'تقييماتك ومعلوماتك الشخصية.',
+    evaluations_list: 'قائمة التقييمات (مثال)',
+    attendance_history: 'سجل الحضور',
+    documents: 'المستندات',
+    my_evaluations: 'تقييماتي',
+    my_activities: 'أنشطتي',
+    support: 'الدعم'
   }
 };
 
