@@ -1,6 +1,7 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import MainLayout from "@/components/layout/MainLayout";
+import { t } from "@/lib/i18n";
 
 const NotFound = () => {
   const location = useLocation();
