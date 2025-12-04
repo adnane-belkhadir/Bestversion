@@ -34,11 +34,10 @@ export default function ResetPassword() {
       <section className="mx-auto max-w-md">
         <div className="rounded-2xl bg-white/70 shadow-sm ring-1 ring-black/5 p-6 md:p-8">
           <h1 className="text-2xl font-bold mb-2">
-            Réinitialiser le mot de passe
+            {t("reset_password_title")}
           </h1>
           <p className="text-slate-600 mb-4">
-            Pour des raisons de sécurité, saisissez votre ID, prénom, nom et
-            date de naissance
+            {t("reset_password_desc")}
           </p>
 
           <form className="grid gap-3" onSubmit={verifyAndSet}>
