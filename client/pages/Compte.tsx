@@ -533,18 +533,18 @@ export default function Compte() {
 
         {/* Sections - support temporarily hidden */}
         <div className="mt-6 space-y-2">
-          <h2 className="font-semibold">Sections</h2>
+          <h2 className="font-semibold">{t('sections')}</h2>
           <ul className="grid md:grid-cols-3 gap-2">
             <li className="p-3 bg-white rounded shadow">
-              <Link to="/activites">Mes activités</Link>
+              <Link to="/activites">{t('my_activities')}</Link>
             </li>
             <li className="p-3 bg-white rounded shadow">
-              <Link to="/membres">Mes évaluations</Link>
+              <Link to="/membres">{t('my_evaluations')}</Link>
             </li>
             <li className="p-3 bg-white rounded shadow">
-              <Link to="/marketplace">Mes achats</Link>
+              <Link to="/marketplace">{t('my_purchases')}</Link>
             </li>
-            <li className="p-3 bg-white rounded shadow">Notifications</li>
+            <li className="p-3 bg-white rounded shadow">{t('notifications')}</li>
           </ul>
         </div>
       </section>
