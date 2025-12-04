@@ -103,6 +103,11 @@ export default function Compte() {
       phone: displayUser?.phone || "",
       address: displayUser?.address || "",
       cin: (displayUser as any)?.cin || "",
+      cellule_nom: (displayUser as any)?.cellule_nom || "",
+      role_cellule_nom: (displayUser as any)?.role_cellule_nom || "",
+      patrouille_nom: (displayUser as any)?.patrouille_nom || "",
+      role_patrouille_nom: (displayUser as any)?.role_patrouille_nom || "",
+      est_patrouille_sup: (displayUser as any)?.est_patrouille_sup || false,
     });
     setTutorForm({
       prenom: (displayUser as any)?.tutor?.prenom || "",
