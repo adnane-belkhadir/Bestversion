@@ -1,5 +1,6 @@
 import MainLayout from "@/components/layout/MainLayout";
 import { Link } from "react-router-dom";
+import { t } from "@/lib/i18n";
 
 const groups = [
   { label: "Z", title: "براعم", color: "bg-yellow-400 text-slate-900" },
