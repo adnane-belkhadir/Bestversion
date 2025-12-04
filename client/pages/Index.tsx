@@ -28,7 +28,7 @@ export default function Index() {
               title={t("chef") as string}
               desc="Gestion d'équipe, validation des rapports et modération"
               cta={t("chef_cta") as string}
-              href="/connexion"
+              href="/se-connecter"
               gradient="from-slate-700 to-slate-800"
             />
           </div>
