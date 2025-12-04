@@ -494,6 +494,43 @@ export default function Compte() {
           </div>
         </div>
 
+        {/* SHM Data Card */}
+        <div className="mt-6">
+          <div className="rounded-lg bg-white p-6 shadow">
+            <h2 className="text-lg font-semibold mb-4">بيانات SHM</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <p className="text-sm text-slate-500">خلية</p>
+                <p className="font-medium">
+                  {(displayUser as any)?.cellule_nom || "—"}
+                </p>
+
+                <p className="text-sm text-slate-500 mt-3">الدور في الخلية</p>
+                <p className="font-medium">
+                  {(displayUser as any)?.role_cellule_nom || "—"}
+                </p>
+
+                <p className="text-sm text-slate-500 mt-3">الدورية</p>
+                <p className="font-medium">
+                  {(displayUser as any)?.patrouille_nom || "—"}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-sm text-slate-500">الدور في الدورية</p>
+                <p className="font-medium">
+                  {(displayUser as any)?.role_patrouille_nom || "—"}
+                </p>
+
+                <p className="text-sm text-slate-500 mt-3">الدورية العليا</p>
+                <p className="font-medium">
+                  {(displayUser as any)?.est_patrouille_sup ? "نعم" : "لا"}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Sections - support temporarily hidden */}
         <div className="mt-6 space-y-2">
           <h2 className="font-semibold">Sections</h2>
