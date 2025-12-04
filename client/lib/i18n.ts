@@ -282,7 +282,10 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     info_mismatch: 'المعلومات غير متطابقة',
     password_updated: 'تم تحديث كلمة المرور بنجاح (محلي)',
     page_not_found: 'الصفحة غير موجودة',
-    back_home: 'العودة إلى الصفحة الرئيسية'
+    back_home: 'العودة إلى الصفحة الرئيسية',
+    sections: 'الأقسام',
+    my_purchases: 'مشترياتي',
+    notifications: 'الإشعارات'
   }
 };
 
