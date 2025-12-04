@@ -259,8 +259,8 @@ export default function Compte() {
   return (
     <AuthenticatedLayout>
       <section>
-        <h1 className="text-2xl font-bold">Mon Espace Compte</h1>
-        <p className="mt-2 text-sm text-slate-700">Bienvenue, {displayName}</p>
+        <h1 className="text-2xl font-bold">مساحة حسابي</h1>
+        <p className="mt-2 text-sm text-slate-700">أهلا وسهلا، {displayName}</p>
 
         {/* Full profile card */}
         <div className="mt-6">
