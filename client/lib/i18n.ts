@@ -132,7 +132,14 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     my_registrations: 'Mes inscriptions',
     marketplace_title: 'Marketplace',
     marketplace_desc: 'Achetez et vendez des ressources pour votre groupe.',
-    product_placeholder: 'Produit {num}'
+    product_placeholder: 'Produit {num}',
+    reset_password_title: 'Réinitialiser le mot de passe',
+    reset_password_desc: 'Pour des raisons de sécurité, saisissez votre ID, prénom, nom et date de naissance',
+    user_not_found: 'Utilisateur introuvable',
+    info_mismatch: 'Les informations ne correspondent pas',
+    password_updated: 'Mot de passe mis à jour avec succès (local)',
+    page_not_found: 'Page introuvable',
+    back_home: 'Retour à l\'accueil'
   },
   ar: {
     welcome_title: 'مرحبا بكم في بوابة SHM',
