@@ -227,7 +227,9 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     september: 'سبتمبر',
     october: 'أكتوبر',
     november: 'نوفمبر',
-    december: 'ديسمبر'
+    december: 'ديسمبر',
+    member_desc: 'الوصول إلى موارد وأنشطة الكشافة',
+    chef_desc: 'إدارة الفريق والتحقق من التقارير والإشراف'
   }
 };
 
