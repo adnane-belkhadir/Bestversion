@@ -24,8 +24,8 @@ export default function Activites() {
           <div className="flex flex-col items-end gap-2">
             {open && (
               <div className="w-56 p-3 bg-white rounded shadow-lg">
-                <button className="w-full text-left px-3 py-2 rounded hover:bg-violet-50">Créer activité</button>
-                <button className="w-full text-left px-3 py-2 rounded hover:bg-violet-50">Mes inscriptions</button>
+                <button className="w-full text-left px-3 py-2 rounded hover:bg-violet-50">{t('create_activity')}</button>
+                <button className="w-full text-left px-3 py-2 rounded hover:bg-violet-50">{t('my_registrations')}</button>
               </div>
             )}
             <button onClick={() => setOpen((s) => !s)} className="bg-violet-600 text-white rounded-full p-4 shadow-lg hover:bg-violet-700">
