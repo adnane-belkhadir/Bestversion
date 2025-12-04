@@ -5,7 +5,7 @@ import { createRoot } from "react-dom/client";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
@@ -29,8 +29,21 @@ import Membres from "./pages/Membres";
 import Activites from "./pages/Activites";
 import Support from "./pages/Support";
 import Chefs from "./pages/Chefs";
+import { useAuth } from "./lib/auth";
 
 const queryClient = new QueryClient();
+
+// Route guard component that redirects unauthenticated users to login
+function ProtectedRoute({ element }: { element: React.ReactNode }) {
+  const { user } = useAuth();
+  const isAuthenticated = user?.id && user?.external_code;
+
+  if (!isAuthenticated) {
+    return <Navigate to="/se-connecter" replace />;
+  }
+
+  return <>{element}</>;
+}
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
