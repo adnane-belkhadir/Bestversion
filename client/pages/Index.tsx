@@ -18,7 +18,7 @@ export default function Index() {
             <RoleCard
               emoji="✨"
               title={t("member") as string}
-              desc="Accès aux ressources et activités du scoutisme"
+              desc={t("member_desc") as string}
               cta={t("member_cta") as string}
               href="/categories"
               gradient="from-blue-500 to-blue-600"
@@ -26,7 +26,7 @@ export default function Index() {
             <RoleCard
               emoji="📯"
               title={t("chef") as string}
-              desc="Gestion d'équipe, validation des rapports et modération"
+              desc={t("chef_desc") as string}
               cta={t("chef_cta") as string}
               href="/se-connecter"
               gradient="from-slate-700 to-slate-800"
