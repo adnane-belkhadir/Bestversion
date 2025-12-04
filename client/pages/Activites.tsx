@@ -9,13 +9,13 @@ export default function Activites() {
     <MainLayout>
       <section className="mx-auto max-w-4xl p-6">
         <div className="rounded-lg bg-white p-6 shadow">
-          <h1 className="text-2xl font-bold mb-2">Activités</h1>
-          <p className="text-sm text-slate-600 mb-4">Consultez et gérez les activités auxquelles vous participez.</p>
+          <h1 className="text-2xl font-bold mb-2">{t('activities_title')}</h1>
+          <p className="text-sm text-slate-600 mb-4">{t('activities_desc')}</p>
 
           <div className="grid gap-4">
-            <div className="p-4 border rounded">Activité 1: Date, lieu</div>
-            <div className="p-4 border rounded">Activité 2: Date, lieu</div>
-            <div className="p-4 border rounded">Activité 3: Date, lieu</div>
+            <div className="p-4 border rounded">{t('activity_placeholder', { num: 1 })}</div>
+            <div className="p-4 border rounded">{t('activity_placeholder', { num: 2 })}</div>
+            <div className="p-4 border rounded">{t('activity_placeholder', { num: 3 })}</div>
           </div>
         </div>
 
