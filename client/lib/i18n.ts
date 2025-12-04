@@ -139,7 +139,10 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     info_mismatch: 'Les informations ne correspondent pas',
     password_updated: 'Mot de passe mis à jour avec succès (local)',
     page_not_found: 'Page introuvable',
-    back_home: 'Retour à l\'accueil'
+    back_home: 'Retour à l\'accueil',
+    sections: 'Sections',
+    my_purchases: 'Mes achats',
+    notifications: 'Notifications'
   },
   ar: {
     welcome_title: 'مرحبا بكم في بوابة SHM',
