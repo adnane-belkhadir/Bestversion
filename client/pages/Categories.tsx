@@ -32,7 +32,7 @@ export default function Categories() {
                 <div className={`${g.color} p-4 text-center text-lg`}>{g.title}</div>
                 <div className="flex items-center justify-between p-3">
                   <div className="text-sm text-slate-600">{g.label}</div>
-                  <div className="text-sm text-slate-400">Catégorie {g.label}</div>
+                  <div className="text-sm text-slate-400">{t('category_label', { label: g.label })}</div>
                 </div>
               </Link>
             ))}
