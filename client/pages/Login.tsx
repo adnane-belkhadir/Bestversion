@@ -63,7 +63,7 @@ export default function Login() {
         }
       } catch (e) {}
 
-      window.location.href = "/compte";
+      window.location.href = "/mon-compte";
     } catch (err: any) {
       setError(err?.message || "Network error");
     } finally {
