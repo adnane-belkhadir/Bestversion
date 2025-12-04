@@ -1,5 +1,6 @@
 import MainLayout from "@/components/layout/MainLayout";
 import { useState } from "react";
+import { t } from "@/lib/i18n";
 
 export default function Activites() {
   const [open, setOpen] = useState(false);
