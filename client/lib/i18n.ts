@@ -257,7 +257,15 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     documents: 'المستندات',
     my_evaluations: 'تقييماتي',
     my_activities: 'أنشطتي',
-    support: 'الدعم'
+    support: 'الدعم',
+    activities_title: 'الأنشطة',
+    activities_desc: 'اطلع على الأنشطة التي تشارك فيها وأدرها.',
+    activity_placeholder: 'النشاط {num}: التاريخ والمكان',
+    create_activity: 'إنشاء نشاط',
+    my_registrations: 'تسجيلاتي',
+    marketplace_title: 'السوق',
+    marketplace_desc: 'اشتري وبع الموارد لمجموعتك.',
+    product_placeholder: 'المنتج {num}'
   }
 };
 
