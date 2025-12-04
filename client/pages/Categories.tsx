@@ -19,8 +19,8 @@ export default function Categories() {
     <MainLayout>
       <section className="mx-auto max-w-lg">
         <div className="rounded-2xl bg-white/70 shadow-sm ring-1 ring-black/5 p-6 md:p-8">
-          <h2 className="text-xl font-semibold text-center mb-1">عضو</h2>
-          <p className="text-center text-slate-600 mb-6">Sélectionnez votre catégorie pour accéder à votre espace personnel</p>
+          <h2 className="text-xl font-semibold text-center mb-1">{t('member')}</h2>
+          <p className="text-center text-slate-600 mb-6">{t('select_category')}</p>
 
           <div className="space-y-4">
             {groups.map((g) => (
