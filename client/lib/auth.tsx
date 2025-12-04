@@ -9,6 +9,11 @@ export type User = {
   dob?: string;
   phone?: string;
   cin?: string;
+  cellule_nom?: string;
+  role_cellule_nom?: string;
+  patrouille_nom?: string;
+  role_patrouille_nom?: string;
+  est_patrouille_sup?: boolean;
   tutor?: {
     prenom?: string;
     nom?: string;
