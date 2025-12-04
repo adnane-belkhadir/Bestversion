@@ -40,8 +40,8 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/connexion" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+          <Route path="/se-connecter" element={<Login />} />
+          <Route path="/inscription/generale" element={<Register />} />
           <Route path="/register-chef" element={<RegisterChef />} />
           <Route path="/creer-un-compte" element={<Register />} />
           <Route path="/creer-un-chef" element={<RegisterChef />} />
