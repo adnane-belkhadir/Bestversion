@@ -14,7 +14,7 @@ export default function ResetPassword() {
   function verifyAndSet(e: React.FormEvent) {
     e.preventDefault();
     const users = JSON.parse(localStorage.getItem("shm_users") || "{}");
-    if (!users[id]) return setMessage("Utilisateur introuvable");
+    if (!users[id]) return setMessage(t("user_not_found"));
     const u = users[id];
     // compare prenom, nom, dob
     if (
@@ -22,11 +22,11 @@ export default function ResetPassword() {
       (u.nom || "").toLowerCase() !== nom.toLowerCase() ||
       (u.dob || "") !== dob
     ) {
-      return setMessage("Les informations ne correspondent pas");
+      return setMessage(t("info_mismatch"));
     }
     users[id].password = newPass;
     localStorage.setItem("shm_users", JSON.stringify(users));
-    setMessage("Mot de passe mis à jour avec succès (local)");
+    setMessage(t("password_updated"));
   }
 
   return (
