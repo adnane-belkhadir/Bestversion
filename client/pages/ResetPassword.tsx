@@ -1,6 +1,7 @@
 import MainLayout from "@/components/layout/MainLayout";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { t } from "@/lib/i18n";
 
 export default function ResetPassword() {
   const [id, setId] = useState("");
