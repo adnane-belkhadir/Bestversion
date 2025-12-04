@@ -112,7 +112,9 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     september: 'Septembre',
     october: 'Octobre',
     november: 'Novembre',
-    december: 'Décembre'
+    december: 'Décembre',
+    member_desc: 'Accès aux ressources et activités du scoutisme',
+    chef_desc: 'Gestion d\'équipe, validation des rapports et modération'
   },
   ar: {
     welcome_title: 'مرحبا بكم في بوابة SHM',
