@@ -114,7 +114,17 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     november: 'Novembre',
     december: 'Décembre',
     member_desc: 'Accès aux ressources et activités du scoutisme',
-    chef_desc: 'Gestion d\'équipe, validation des rapports et modération'
+    chef_desc: 'Gestion d\'équipe, validation des rapports et modération',
+    select_category: 'Sélectionnez votre catégorie pour accéder à votre espace personnel',
+    category_label: 'Catégorie {label}',
+    member_space: 'Espace Membres',
+    member_space_desc: 'Vos évaluations et informations personnelles.',
+    evaluations_list: 'Liste des évaluations (exemple)',
+    attendance_history: 'Historique des présences',
+    documents: 'Documents',
+    my_evaluations: 'Mes évaluations',
+    my_activities: 'Mes activités',
+    support: 'Support'
   },
   ar: {
     welcome_title: 'مرحبا بكم في بوابة SHM',
