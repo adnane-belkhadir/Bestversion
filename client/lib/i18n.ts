@@ -124,7 +124,15 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     documents: 'Documents',
     my_evaluations: 'Mes évaluations',
     my_activities: 'Mes activités',
-    support: 'Support'
+    support: 'Support',
+    activities_title: 'Activités',
+    activities_desc: 'Consultez et gérez les activités auxquelles vous participez.',
+    activity_placeholder: 'Activité {num}: Date, lieu',
+    create_activity: 'Créer activité',
+    my_registrations: 'Mes inscriptions',
+    marketplace_title: 'Marketplace',
+    marketplace_desc: 'Achetez et vendez des ressources pour votre groupe.',
+    product_placeholder: 'Produit {num}'
   },
   ar: {
     welcome_title: 'مرحبا بكم في بوابة SHM',
