@@ -272,7 +272,14 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     my_registrations: 'تسجيلاتي',
     marketplace_title: 'السوق',
     marketplace_desc: 'اشتري وبع الموارد لمجموعتك.',
-    product_placeholder: 'المنتج {num}'
+    product_placeholder: 'المنتج {num}',
+    reset_password_title: 'إعادة تعيين كلمة المرور',
+    reset_password_desc: 'لأسباب أمنية، أدخل معرّفك واسمك ولقبك وتاريخ ميلادك',
+    user_not_found: 'لم يتم العثور على المستخدم',
+    info_mismatch: 'المعلومات غير متطابقة',
+    password_updated: 'تم تحديث كلمة المرور بنجاح (محلي)',
+    page_not_found: 'الصفحة غير موجودة',
+    back_home: 'العودة إلى الصفحة الرئيسية'
   }
 };
 
