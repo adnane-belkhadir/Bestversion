@@ -135,6 +135,11 @@ export const handleRegister: RequestHandler = async (req, res) => {
       role: role || null,
       niche_id: niche_id || null,
       tutor_id: tutor_id,
+      cellule_nom: cellule_nom || null,
+      role_cellule_nom: role_cellule_nom || null,
+      patrouille_nom: patrouille_nom || null,
+      role_patrouille_nom: role_patrouille_nom || null,
+      est_patrouille_sup: est_patrouille_sup || false,
       created_at: new Date().toISOString(),
     };
 
