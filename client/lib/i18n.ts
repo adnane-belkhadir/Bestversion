@@ -147,11 +147,11 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     first_name_placeholder: 'الاسم الأول',
     last_name_placeholder: 'اللقب',
     dob_placeholder: 'تاريخ الميلاد (يي-شش-سسسس)',
-    new_password_placeholder: 'كلمة المرور الجديدة',
-    verify_identity: 'التحقق من الهوية',
-    my_account_space: 'مساحة حسابي',
-    program: 'البرنامج',
-    session_reports: 'تقارير الجلسة'
+    new_password_placeholder: 'Nouveau mot de passe',
+    verify_identity: 'Vérifier l\'identité',
+    my_account_space: 'Mon Espace Compte',
+    program: 'Programme',
+    session_reports: 'Rapports de Séance'
   },
   ar: {
     welcome_title: 'مرحبا بكم في بوابة SHM',
