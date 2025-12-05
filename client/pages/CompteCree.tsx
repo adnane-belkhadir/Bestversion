@@ -12,21 +12,21 @@ export default function CompteCree() {
   const { toast } = useToast();
 
   useEffect(() => {
-    const tmo = setTimeout(() => navigate("/connexion"), 8000);
+    const tmo = setTimeout(() => navigate("/se-connecter"), 8000);
     return () => clearTimeout(tmo);
   }, [navigate]);
 
   function copyId() {
     try {
       navigator.clipboard?.writeText(id);
-      toast({ title: 'ID copié', description: `L'identifiant ${id} a été copié dans le presse-papiers.` });
+      toast({ title: t('id_copied'), description: t('id_copied_msg', { id }) });
     } catch (e) {
-      toast({ title: 'Erreur', description: 'Impossible de copier l’identifiant.' });
+      toast({ title: t('error_copy'), description: t('copy_failed') });
     }
   }
 
   function goToLogin() {
-    navigate(`/connexion?id=${encodeURIComponent(id)}`);
+    navigate(`/se-connecter?id=${encodeURIComponent(id)}`);
   }
 
   return (
@@ -39,12 +39,12 @@ export default function CompteCree() {
           <div className="mt-6 p-4 bg-green-50 rounded">
             <p className="text-sm text-slate-700">{t('your_id')}</p>
             <p className="font-mono font-semibold text-lg mt-2">{id}</p>
-            {role && <p className="text-sm text-slate-500 mt-2">Rôle: {role}</p>}
+            {role && <p className="text-sm text-slate-500 mt-2">{t('role_label', { role })}</p>}
           </div>
 
           <div className="mt-6 flex items-center gap-3">
             <button onClick={goToLogin} className="px-4 py-2 bg-violet-600 text-white rounded">{t('member_cta')}</button>
-            <button className="px-4 py-2 border rounded" onClick={copyId}>Copier l'ID</button>
+            <button className="px-4 py-2 border rounded" onClick={copyId}>{t('copy_id')}</button>
           </div>
 
           <p className="mt-4 text-sm text-slate-500">{t('created_success')}</p>
