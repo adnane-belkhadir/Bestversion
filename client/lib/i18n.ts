@@ -316,7 +316,16 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     program: 'البرنامج',
     session_reports: 'تقارير الجلسة',
     organization_name: 'الكشافة الحسنية المغربية',
-    portal_name: 'بوابة SHM'
+    portal_name: 'بوابة SHM',
+    error_copy: 'خطأ',
+    copy_failed: 'لم يتمكن من نسخ المعرّف.',
+    server_error_msg: 'خطأ في الخادم: {error}',
+    network_error: 'خطأ في الشبكة',
+    save_failed_msg: 'فشل الحفظ',
+    save_tutor_failed_msg: 'فشل حفظ بيانات الولي',
+    edit_button_text: '✏️ تعديل',
+    cancel_button_text: 'إلغاء',
+    edit_tutor_button_text: '✏️ تعديل بيانات الولي'
   }
 };
 
