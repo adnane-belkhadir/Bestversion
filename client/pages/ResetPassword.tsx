@@ -42,33 +42,33 @@ export default function ResetPassword() {
 
           <form className="grid gap-3" onSubmit={verifyAndSet}>
             <input
-              placeholder="ID (ex: E0001)"
+              placeholder={t("id_placeholder")}
               value={id}
               onChange={(e) => setId(e.target.value)}
               className="h-11 rounded-md border border-slate-200 bg-white px-3"
             />
             <div className="grid grid-cols-2 gap-2">
               <input
-                placeholder="Prénom"
+                placeholder={t("first_name_placeholder")}
                 value={prenom}
                 onChange={(e) => setPrenom(e.target.value)}
                 className="h-11 rounded-md border border-slate-200 bg-white px-3"
               />
               <input
-                placeholder="Nom"
+                placeholder={t("last_name_placeholder")}
                 value={nom}
                 onChange={(e) => setNom(e.target.value)}
                 className="h-11 rounded-md border border-slate-200 bg-white px-3"
               />
             </div>
             <input
-              placeholder="Date de naissance (JJ-MM-AAAA)"
+              placeholder={t("dob_placeholder")}
               value={dob}
               onChange={(e) => setDob(e.target.value)}
               className="h-11 rounded-md border border-slate-200 bg-white px-3"
             />
             <input
-              placeholder="Nouveau mot de passe"
+              placeholder={t("new_password_placeholder")}
               value={newPass}
               onChange={(e) => setNewPass(e.target.value)}
               type="password"
