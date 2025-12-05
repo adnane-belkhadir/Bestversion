@@ -340,7 +340,7 @@ export default function Compte() {
                 <p className="text-sm text-slate-500 mt-3">Niche</p>
                 <p className="font-medium">{displayUser.niche_id || "—"}</p>
 
-                <p className="text-sm text-slate-500 mt-3">CIN</p>
+                <p className="text-sm text-slate-500 mt-3">{t('cin_label')}</p>
                 {!editingBasic ? (
                   <p className="font-medium">
                     {(displayUser as any).cin || "—"}
@@ -361,7 +361,7 @@ export default function Compte() {
                 </p>
 
                 <p className="text-sm text-slate-500 mt-3">
-                  Téléphone (membre)
+                  {t('phone_label_member')}
                 </p>
                 {!editingBasic ? (
                   <p className="font-medium">
@@ -466,7 +466,7 @@ export default function Compte() {
                     )}
 
                     <p className="text-sm text-slate-500 mt-3">
-                      Téléphone (tuteur)
+                      {t('phone_label_tutor')}
                     </p>
                     {!editingTutor ? (
                       <p className="font-medium">
