@@ -305,7 +305,9 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     verify_identity: 'التحقق من الهوية',
     my_account_space: 'مساحة حسابي',
     program: 'البرنامج',
-    session_reports: 'تقارير الجلسة'
+    session_reports: 'تقارير الجلسة',
+    organization_name: 'الكشافة الحسنية المغربية',
+    portal_name: 'بوابة SHM'
   }
 };
 
