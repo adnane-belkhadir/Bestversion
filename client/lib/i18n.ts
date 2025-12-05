@@ -153,7 +153,16 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     program: 'Programme',
     session_reports: 'Rapports de Séance',
     organization_name: 'Scoutisme Hassania Marocain',
-    portal_name: 'SHM Portal'
+    portal_name: 'SHM Portal',
+    error_copy: 'Erreur',
+    copy_failed: 'Impossible de copier l\'identifiant.',
+    server_error_msg: 'Erreur serveur: {error}',
+    network_error: 'Erreur réseau',
+    save_failed_msg: 'Échec de l\'enregistrement',
+    save_tutor_failed_msg: 'Échec de l\'enregistrement du tuteur',
+    edit_button_text: '✏️ Modifier',
+    cancel_button_text: 'Annuler',
+    edit_tutor_button_text: '✏️ Modifier le tuteur'
   },
   ar: {
     welcome_title: 'مرحبا بكم في بوابة SHM',
