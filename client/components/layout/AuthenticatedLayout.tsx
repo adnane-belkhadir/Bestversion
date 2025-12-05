@@ -74,8 +74,8 @@ export default function AuthenticatedLayout({ children }: { children: React.Reac
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <NavLink to="/compte" className="flex items-center justify-between w-full">
-                    <span className="flex items-center gap-3 justify-end"><UserIcon /> <span>Mon Espace Compte</span></span>
+                  <NavLink to="/mon-compte" className="flex items-center justify-between w-full">
+                    <span className="flex items-center gap-3 justify-end"><UserIcon /> <span>{t('my_account_space')}</span></span>
                   </NavLink>
                 </SidebarMenuButton>
               </SidebarMenuItem>
