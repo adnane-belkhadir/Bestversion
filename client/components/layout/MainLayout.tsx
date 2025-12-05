@@ -18,8 +18,8 @@ function Header() {
         <Link to="/" className="flex items-center gap-2">
           <img src="https://cdn.builder.io/api/v1/image/assets%2Fa15df83128b342b488b6310c10175043%2F6f9fe02f72934482afbb265a0adf75ea?format=webp&width=800" alt="SHM" className="h-8 w-8 rounded-md object-cover" />
           <div className="leading-tight">
-            <p className="text-sm text-slate-500">Scoutisme Hassania Marocain</p>
-            <p className="text-base font-semibold">SHM Portal</p>
+            <p className="text-sm text-slate-500">{t('organization_name')}</p>
+            <p className="text-base font-semibold">{t('portal_name')}</p>
           </div>
         </Link>
         <div className="flex items-center gap-4 text-sm"></div>
