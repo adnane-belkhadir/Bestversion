@@ -166,7 +166,19 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     id_copied: 'ID copié',
     id_copied_msg: 'L\'identifiant {id} a été copié dans le presse-papiers.',
     copy_id: 'Copier l\'ID',
-    role_label: 'Rôle: {role}'
+    role_label: 'Rôle: {role}',
+    account_details: 'Détails du compte',
+    save_button: 'Enregistrer',
+    first_name_label: 'الاسم',
+    last_name_label: 'اللقب',
+    dob_label: 'تاريخ الميلاد',
+    phone_label_member: 'هاتف (العضو)',
+    phone_label_tutor: 'هاتف (الولي)',
+    address_label: 'العنوان',
+    cin_label: 'بطاقة الهوية',
+    edit_tutor_label: '✏️ تعديل بيانات الولي',
+    guardian_info_title: 'معلومات الولي (إن وجدت)',
+    tutor_type_label: 'نوع الولي'
   },
   ar: {
     welcome_title: 'مرحبا بكم في بوابة SHM',
