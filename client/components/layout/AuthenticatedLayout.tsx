@@ -13,6 +13,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useAuth } from "@/lib/auth";
+import { t } from "@/lib/i18n";
 import { User as UserIcon, Calendar, Music, Book, Play, FileText, ShoppingCart, Lightbulb } from "lucide-react";
 
 export default function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
