@@ -115,7 +115,7 @@ export default function AuthenticatedLayout({ children }: { children: React.Reac
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
                   <NavLink to="/rapports" className="flex items-center justify-between w-full">
-                    <span className="flex items-center gap-3 justify-end"><FileText /> <span>Rapports de Séance</span></span>
+                    <span className="flex items-center gap-3 justify-end"><FileText /> <span>{t('session_reports')}</span></span>
                   </NavLink>
                 </SidebarMenuButton>
               </SidebarMenuItem>
