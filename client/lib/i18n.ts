@@ -300,7 +300,10 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     last_name_placeholder: 'اللقب',
     dob_placeholder: 'تاريخ الميلاد (يي-شش-سسسس)',
     new_password_placeholder: 'كلمة المرور الجديدة',
-    verify_identity: 'التحقق من الهوية'
+    verify_identity: 'التحقق من الهوية',
+    my_account_space: 'مساحة حسابي',
+    program: 'البرنامج',
+    session_reports: 'تقارير الجلسة'
   }
 };
 
