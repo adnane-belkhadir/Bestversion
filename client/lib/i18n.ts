@@ -291,7 +291,13 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     back_home: 'العودة إلى الصفحة الرئيسية',
     sections: 'الأقسام',
     my_purchases: 'مشترياتي',
-    notifications: 'الإشعارات'
+    notifications: 'الإشعارات',
+    id_placeholder: 'معرّف (مثال: E0001)',
+    first_name_placeholder: 'الاسم الأول',
+    last_name_placeholder: 'اللقب',
+    dob_placeholder: 'تاريخ الميلاد (يي-شش-سسسس)',
+    new_password_placeholder: 'كلمة المرور الجديدة',
+    verify_identity: 'التحقق من الهوية'
   }
 };
 
