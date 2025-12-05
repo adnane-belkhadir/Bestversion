@@ -345,7 +345,19 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     id_copied: 'تم نسخ المعرّف',
     id_copied_msg: 'تم نسخ المعرّف {id} إلى الحافظة.',
     copy_id: 'نسخ المعرّف',
-    role_label: 'الدور: {role}'
+    role_label: 'الدور: {role}',
+    account_details: 'تفاصيل الحساب',
+    save_button: 'حفظ',
+    first_name_label: 'الاسم الأول',
+    last_name_label: 'اللقب',
+    dob_label: 'تاريخ الميلاد',
+    phone_label_member: 'هاتف (العضو)',
+    phone_label_tutor: 'هاتف (الولي)',
+    address_label: 'العنوان',
+    cin_label: 'بطاقة الهوية',
+    edit_tutor_label: '✏️ تعديل بيانات الولي',
+    guardian_info_title: 'معلومات الولي (إن وجدت)',
+    tutor_type_label: 'نوع الولي'
   }
 };
 
