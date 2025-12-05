@@ -293,11 +293,11 @@ function detectLang(): Lang {
   try {
     const params = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '');
     const q = params.get('lang');
-    if (q === 'ar') return 'ar';
+    if (q === 'fr') return 'fr';
     const htmlLang = typeof document !== 'undefined' ? document.documentElement.lang : '';
-    if (htmlLang && htmlLang.startsWith('ar')) return 'ar';
+    if (htmlLang && htmlLang.startsWith('fr')) return 'fr';
   } catch (e) {}
-  return 'fr';
+  return 'ar';
 }
 
 const lang = detectLang();
