@@ -281,7 +281,7 @@ export default function Compte() {
                       onClick={saveBasic}
                       className="text-sm text-white bg-violet-600 px-3 py-1 rounded"
                     >
-                      Enregistrer
+                      {t('save_button')}
                     </button>
                     <button
                       onClick={() => {
@@ -290,7 +290,7 @@ export default function Compte() {
                       }}
                       className="ml-2 text-sm"
                     >
-                      Annuler
+                      {t('cancel_button_text')}
                     </button>
                   </>
                 )}
@@ -398,13 +398,13 @@ export default function Compte() {
                           onClick={saveTutor}
                           className="text-sm text-white bg-violet-600 px-3 py-1 rounded"
                         >
-                          Enregistrer
+                          {t('save_button')}
                         </button>
                         <button
                           onClick={() => setEditingTutor(false)}
                           className="ml-2 text-sm"
                         >
-                          Annuler
+                          {t('cancel_button_text')}
                         </button>
                       </>
                     )}
