@@ -273,7 +273,7 @@ export default function Compte() {
                     onClick={() => setEditingBasic(true)}
                     className="text-sm text-violet-600"
                   >
-                    ✏️ Modifier
+                    {t('edit_button_text')}
                   </button>
                 ) : (
                   <>
@@ -390,7 +390,7 @@ export default function Compte() {
                         onClick={() => setEditingTutor(true)}
                         className="text-sm text-violet-600"
                       >
-                        ✏️ Modifier le tuteur
+                        {t('edit_button_text')} le tuteur
                       </button>
                     ) : (
                       <>
