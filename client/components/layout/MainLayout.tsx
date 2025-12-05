@@ -2,7 +2,11 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { t } from "@/lib/i18n";
 
-export default function MainLayout({ children }: { children: React.ReactNode }) {
+export default function MainLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <div className="min-h-screen bg-[radial-gradient(1200px_600px_at_80%_-200px,rgba(124,58,237,0.08),transparent_60%),linear-gradient(to_bottom_right,#fff7ec,#f6f2ea)] text-slate-800">
       <Header />
@@ -16,10 +20,14 @@ function Header() {
     <header className="sticky top-0 z-30 border-b border-black/5 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container h-14 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2">
-          <img src="https://cdn.builder.io/api/v1/image/assets%2Fa15df83128b342b488b6310c10175043%2F6f9fe02f72934482afbb265a0adf75ea?format=webp&width=800" alt="SHM" className="h-8 w-8 rounded-md object-cover" />
+          <img
+            src="https://cdn.builder.io/api/v1/image/assets%2Fa15df83128b342b488b6310c10175043%2F6f9fe02f72934482afbb265a0adf75ea?format=webp&width=800"
+            alt="SHM"
+            className="h-8 w-8 rounded-md object-cover"
+          />
           <div className="leading-tight">
-            <p className="text-sm text-slate-500">{t('organization_name')}</p>
-            <p className="text-base font-semibold">{t('portal_name')}</p>
+            <p className="text-sm text-slate-500">{t("organization_name")}</p>
+            <p className="text-base font-semibold">{t("portal_name")}</p>
           </div>
         </Link>
         <div className="flex items-center gap-4 text-sm"></div>

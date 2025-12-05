@@ -36,9 +36,7 @@ export default function ResetPassword() {
           <h1 className="text-2xl font-bold mb-2">
             {t("reset_password_title")}
           </h1>
-          <p className="text-slate-600 mb-4">
-            {t("reset_password_desc")}
-          </p>
+          <p className="text-slate-600 mb-4">{t("reset_password_desc")}</p>
 
           <form className="grid gap-3" onSubmit={verifyAndSet}>
             <input
