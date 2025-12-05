@@ -329,7 +329,11 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     save_tutor_failed_msg: 'فشل حفظ بيانات الولي',
     edit_button_text: '✏️ تعديل',
     cancel_button_text: 'إلغاء',
-    edit_tutor_button_text: '✏️ تعديل بيانات الولي'
+    edit_tutor_button_text: '✏️ تعديل بيانات الولي',
+    id_copied: 'تم نسخ المعرّف',
+    id_copied_msg: 'تم نسخ المعرّف {id} إلى الحافظة.',
+    copy_id: 'نسخ المعرّف',
+    role_label: 'الدور: {role}'
   }
 };
 
