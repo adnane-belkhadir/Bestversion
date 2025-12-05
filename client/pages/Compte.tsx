@@ -299,7 +299,7 @@ export default function Compte() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <p className="text-sm text-slate-500">Prénom</p>
+                <p className="text-sm text-slate-500">{t('first_name')}</p>
                 {!editingBasic ? (
                   <p className="font-medium">
                     {(displayUser as any).prenom || firstName || "—"}
@@ -314,7 +314,7 @@ export default function Compte() {
                   />
                 )}
 
-                <p className="text-sm text-slate-500 mt-3">Nom</p>
+                <p className="text-sm text-slate-500 mt-3">{t('last_name')}</p>
                 {!editingBasic ? (
                   <p className="font-medium">
                     {(displayUser as any).nom || lastName || "—"}
@@ -411,7 +411,7 @@ export default function Compte() {
                   </div>
 
                   <div className="mt-2">
-                    <p className="text-sm text-slate-500">Prénom</p>
+                    <p className="text-sm text-slate-500">{t('first_name')}</p>
                     {!editingTutor ? (
                       <p className="font-medium">
                         {(displayUser as any).tutor?.prenom || "—"}
@@ -429,7 +429,7 @@ export default function Compte() {
                       />
                     )}
 
-                    <p className="text-sm text-slate-500 mt-3">Nom</p>
+                    <p className="text-sm text-slate-500 mt-3">{t('last_name')}</p>
                     {!editingTutor ? (
                       <p className="font-medium">
                         {(displayUser as any).tutor?.nom || "—"}
