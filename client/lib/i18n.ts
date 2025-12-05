@@ -162,7 +162,11 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     save_tutor_failed_msg: 'Échec de l\'enregistrement du tuteur',
     edit_button_text: '✏️ Modifier',
     cancel_button_text: 'Annuler',
-    edit_tutor_button_text: '✏️ Modifier le tuteur'
+    edit_tutor_button_text: '✏️ Modifier le tuteur',
+    id_copied: 'ID copié',
+    id_copied_msg: 'L\'identifiant {id} a été copié dans le presse-papiers.',
+    copy_id: 'Copier l\'ID',
+    role_label: 'Rôle: {role}'
   },
   ar: {
     welcome_title: 'مرحبا بكم في بوابة SHM',
