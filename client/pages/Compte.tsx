@@ -266,7 +266,7 @@ export default function Compte() {
         <div className="mt-6">
           <div className="rounded-lg bg-white p-6 shadow">
             <h2 className="text-lg font-semibold mb-4 flex items-center justify-between">
-              Détails du compte
+              {t('account_details')}
               <div>
                 {!editingBasic ? (
                   <button
