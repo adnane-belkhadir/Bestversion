@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { t } from "@/lib/i18n";
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
   return (
