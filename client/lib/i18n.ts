@@ -151,7 +151,9 @@ const translations: Record<Lang, Record<string, string | Record<string,string>>>
     verify_identity: 'Vérifier l\'identité',
     my_account_space: 'Mon Espace Compte',
     program: 'Programme',
-    session_reports: 'Rapports de Séance'
+    session_reports: 'Rapports de Séance',
+    organization_name: 'Scoutisme Hassania Marocain',
+    portal_name: 'SHM Portal'
   },
   ar: {
     welcome_title: 'مرحبا بكم في بوابة SHM',
