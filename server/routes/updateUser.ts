@@ -230,7 +230,7 @@ export const handleUpdateUser: RequestHandler = async (req, res) => {
         console.warn("Failed to fetch full user after update", e);
       }
 
-      return res.json({ user: Array.isArray(updated) ? updated[0] : updated });
+      return res.json({ user: Array.isArray(respData) ? respData[0] : respData });
     } catch (err: any) {
       console.error("updateUser network error", err);
       return res.status(500).json({ error: err?.message || "Network error" });
