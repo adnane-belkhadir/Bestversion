@@ -1,12 +1,21 @@
-# Build both client and server (server build outputs functions under dist/server)
+# ============================================
+# Netlify Configuration for Production Deployment
+# ============================================
+
 [build]
   command = "npm run build"
   functions = "netlify/functions"
   publish = "dist/spa"
 
+# Environment: Set NODE_ENV to production
+[build.environment]
+  NODE_ENV = "production"
+  NODE_VERSION = "22"
+
 [functions]
   node_bundler = "esbuild"
-  
+  included_files = ["dist/server/**/*.mjs"]
+
 # API functions redirect to netlify function handler
 [[redirects]]
   from = "/api/*"
@@ -14,9 +23,45 @@
   status = 200
   force = true
 
-# Single-page app fallback — serve index.html for all other routes
+# Single-page app fallback — serve index.html for all other routes (except API)
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
   force = false
+
+# Cache headers for static assets
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, immutable, max-age=31536000"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, immutable, max-age=31536000"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, immutable, max-age=31536000"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Enable gzip compression
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Encoding = "gzip"
