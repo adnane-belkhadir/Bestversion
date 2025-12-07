@@ -17,12 +17,17 @@ export const handleUser: RequestHandler = async (req, res) => {
       const doGet = async (url: string) => await fetch(url, { headers: { apikey: serviceRole, Authorization: `Bearer ${serviceRole}` } });
 
       let resp = await doGet(urlA);
+      let respText = "";
       if (!resp.ok) {
-        const txt = await resp.text().catch(() => "");
-        if (txt && (txt.includes("Could not find the table 'public.app_users'") || txt.includes('PGRST205'))) {
+        try {
+          respText = await resp.text();
+        } catch (e) {
+          respText = "";
+        }
+        if (respText && (respText.includes("Could not find the table 'public.app_users'") || respText.includes('PGRST205'))) {
           resp = await doGet(urlB);
         } else {
-          return resp;
+          return { ok: false, statusText: resp.statusText, errorText: respText };
         }
       }
       return resp;
@@ -30,7 +35,7 @@ export const handleUser: RequestHandler = async (req, res) => {
 
     const resp = await tryQueryUserById(id);
     if (!resp.ok) {
-      const dt = await resp.text();
+      const dt = (resp as any).errorText || "Unknown error";
       return res.status(500).json({ error: "Failed to query user", detail: dt });
     }
 
