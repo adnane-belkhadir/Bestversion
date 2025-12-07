@@ -163,19 +163,30 @@ export const handleRegister: RequestHandler = async (req, res) => {
 
       // First try app_users
       let resp = await doPostWithBody(urlA, userPayload);
+      let respText = "";
+
       if (!resp.ok) {
-        const txt = await resp.text().catch(() => "");
+        try {
+          respText = await resp.text();
+        } catch (e) {
+          respText = "";
+        }
+
         // Detect PostgREST missing table error and fallback to users
-        if ((txt && txt.includes("Could not find the table 'public.app_users'")) || txt.includes('PGRST205')) {
+        if ((respText && respText.includes("Could not find the table 'public.app_users'")) || respText.includes('PGRST205')) {
           // Try inserting into users with the original payload first
           resp = await doPostWithBody(urlB, userPayload);
 
           if (!resp.ok) {
-            const txt2 = await resp.text().catch(() => "");
+            try {
+              respText = await resp.text();
+            } catch (e) {
+              respText = "";
+            }
 
             // Try to detect missing column error and retry without that column
             // Patterns: "Could not find the column 'address'" or 'column "address" does not exist'
-            const m = txt2.match(/Could not find the column '([^']+)'/) || txt2.match(/column "([^"]+)" does not exist/);
+            const m = respText.match(/Could not find the column '([^']+)'/) || respText.match(/column "([^"]+)" does not exist/);
             if (m && m[1]) {
               const col = m[1];
               if (col in userPayload) {
@@ -187,12 +198,12 @@ export const handleRegister: RequestHandler = async (req, res) => {
               }
             }
 
-            // If we couldn't handle the error specially, return the response we got from users
-            return resp;
+            // If we couldn't handle the error specially, return error text
+            return { ok: false, statusText: resp.statusText, errorText: respText };
           }
         } else {
-          // For other errors when inserting into app_users, return original response
-          return resp;
+          // For other errors when inserting into app_users, return error text
+          return { ok: false, statusText: resp.statusText, errorText: respText };
         }
       }
 
@@ -202,7 +213,7 @@ export const handleRegister: RequestHandler = async (req, res) => {
     const insertUserResp = await tryInsertUser();
 
     if (!insertUserResp.ok) {
-      const errText = await insertUserResp.text();
+      const errText = (insertUserResp as any).errorText || "Unknown error";
       return res.status(500).json({ error: "Failed to insert user", detail: errText });
     }
 
