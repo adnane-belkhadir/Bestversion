@@ -134,12 +134,19 @@ export const handleUpdateUser: RequestHandler = async (req, res) => {
     // First try app_users
     try {
       let resp = await doPatch(urlA, userPayload);
+      let respData: any = null;
+
       if (!resp.ok) {
         // fallback to users
         resp = await doPatch(urlB, userPayload);
         if (!resp.ok) {
           // attempt to detect missing columns in the error message and retry without them
-          let errTxt = await resp.text().catch(() => "");
+          let errTxt = "";
+          try {
+            errTxt = await resp.text();
+          } catch (e) {
+            errTxt = "";
+          }
           let attempts = 0;
           let currentPayload: Record<string, any> = { ...userPayload };
 
@@ -179,7 +186,11 @@ export const handleUpdateUser: RequestHandler = async (req, res) => {
                 user: Array.isArray(updated) ? updated[0] : updated,
               });
             }
-            errTxt = await retry.text().catch(() => "");
+            try {
+              errTxt = await retry.text();
+            } catch (e) {
+              errTxt = "";
+            }
             attempts++;
           }
 
@@ -190,7 +201,7 @@ export const handleUpdateUser: RequestHandler = async (req, res) => {
         }
       }
 
-      const updated = await resp.json();
+      respData = await resp.json();
       // After patch, try to retrieve full user record to ensure we return all fields (including role/niche)
       try {
         const getUrlA = `${supabaseUrl}/rest/v1/app_users?id=eq.${encodeURIComponent(id)}&select=*`;
