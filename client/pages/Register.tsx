@@ -406,14 +406,14 @@ export default function Register() {
               <div className="grid gap-4">
                 <div className="grid gap-2">
                   <div className="flex items-center gap-2">
-                    <label className="text-sm font-medium text-slate-700">{t('tutor_first_name')}</label>
+                    <label className="text-sm font-medium text-slate-700">Prénom tuteur</label>
                     <label className="text-sm font-medium text-slate-700">اسم الولي</label>
                   </div>
                   <input value={(draft as any).tutor?.prenom || ''} className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600" onChange={(e) => update({ tutor: { ...(draft as any).tutor, prenom: e.target.value } })} />
                 </div>
                 <div className="grid gap-2">
                   <div className="flex items-center gap-2">
-                    <label className="text-sm font-medium text-slate-700">{t('tutor_last_name')}</label>
+                    <label className="text-sm font-medium text-slate-700">Nom tuteur</label>
                     <label className="text-sm font-medium text-slate-700">لقب الولي</label>
                   </div>
                   <input value={(draft as any).tutor?.nom || ''} className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600" onChange={(e) => update({ tutor: { ...(draft as any).tutor, nom: e.target.value } })} />
