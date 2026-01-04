@@ -217,7 +217,8 @@ export const handleRegister: RequestHandler = async (req, res) => {
 
     if (!insertUserResp.ok) {
       const errText = (insertUserResp as any).errorText || "Unknown error";
-      return res.status(500).json({ error: "Failed to insert user", detail: errText });
+      console.error('Insert user failed:', { status: insertUserResp.statusText, error: errText });
+      return res.status(500).json({ error: "Failed to insert user", detail: errText, code: insertUserResp.status });
     }
 
     const insertedUsers = await insertUserResp.json();
