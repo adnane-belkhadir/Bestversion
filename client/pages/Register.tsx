@@ -412,15 +412,22 @@ export default function Register() {
                   </div>
                   <input value={(draft as any).tutor?.nom || ''} className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600" onChange={(e) => update({ tutor: { ...(draft as any).tutor, nom: e.target.value } })} />
                 </div>
-                <div className="grid grid-cols-2 gap-2">
-                  <input placeholder={t('tutor_cin')} className="h-11 rounded-md border border-slate-200 bg-white px-3" onChange={(e) => update({ tutor: { ...(draft as any).tutor, cin: e.target.value } })} />
-                  <input placeholder={t('phone_tutor_label')} className="h-11 rounded-md border border-slate-200 bg-white px-3" onChange={(e) => update({ tutor: { ...(draft as any).tutor, phone: e.target.value } })} />
+                <div className="grid gap-2">
+                  <label className="text-sm font-medium text-slate-700">{t('tutor_cin')}</label>
+                  <input value={(draft as any).tutor?.cin || ''} className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600" onChange={(e) => update({ tutor: { ...(draft as any).tutor, cin: e.target.value } })} />
                 </div>
-                <select className="h-11 rounded-md border border-slate-200 bg-white px-3" onChange={(e) => update({ tutor: { ...(draft as any).tutor, type: e.target.value } })}>
-                  <option value="">{t('tutor_type_label')}</option>
-                  <option value="parent">{t('tutor_type_parent')}</option>
-                  <option value="tuteur">{t('tutor_type_guardian')}</option>
-                </select>
+                <div className="grid gap-2">
+                  <label className="text-sm font-medium text-slate-700">{t('phone_tutor_label')}</label>
+                  <input value={(draft as any).tutor?.phone || ''} className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600" onChange={(e) => update({ tutor: { ...(draft as any).tutor, phone: e.target.value } })} />
+                </div>
+                <div className="grid gap-2">
+                  <label className="text-sm font-medium text-slate-700">{t('tutor_type_label')}</label>
+                  <select value={(draft as any).tutor?.type || ''} className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600" onChange={(e) => update({ tutor: { ...(draft as any).tutor, type: e.target.value } })}>
+                    <option value="">{t('tutor_type_label')}</option>
+                    <option value="parent">{t('tutor_type_parent')}</option>
+                    <option value="tuteur">{t('tutor_type_guardian')}</option>
+                  </select>
+                </div>
               </div>
             </div>
           )}
