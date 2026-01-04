@@ -271,7 +271,10 @@ export default function Register() {
               </div>
 
               <div className="grid gap-2">
-                <label className="text-sm font-medium text-slate-700">{t('password_label')}</label>
+                <div className="flex items-center gap-2">
+                  <label className="text-sm font-medium text-slate-700">{t('password_label')}</label>
+                  <label className="text-sm font-medium text-slate-700">كلمة المرور</label>
+                </div>
                 <div className="flex items-center gap-2">
                   <input
                     value={draft.password}
@@ -290,7 +293,10 @@ export default function Register() {
               </div>
 
               <div className="grid gap-2">
-                <label className="text-sm font-medium text-slate-700">Confirmer le mot de passe</label>
+                <div className="flex items-center gap-2">
+                  <label className="text-sm font-medium text-slate-700">Confirmer le mot de passe</label>
+                  <label className="text-sm font-medium text-slate-700">تأكيد كلمة المرور</label>
+                </div>
                 <div className="flex items-center gap-2">
                   <input
                     value={draft.password_confirm}
