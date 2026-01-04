@@ -1,4 +1,5 @@
 import { RequestHandler } from "express";
+import { RequestHandler } from "express";
 import crypto from "crypto";
 
 // Helper: produce a password hash using pbkdf2
