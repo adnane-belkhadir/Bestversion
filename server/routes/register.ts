@@ -27,8 +27,10 @@ export const handleRegister: RequestHandler = async (req, res) => {
       phone,
       address,
       category, // optional category code, e.g. 'C' or 'D'
-      role, // optional role code string
-      niche_id, // optional niche id
+      role_id, // optional role_id (foreign key to roles table)
+      category_id, // optional category_id (foreign key to categories table)
+      cellule_id, // optional cellule_id (foreign key to cellules table)
+      patrouille_id, // optional patrouille_id (foreign key to patrouilles table)
       cellule_nom,
       role_cellule_nom,
       patrouille_nom,
