@@ -257,6 +257,26 @@ export default function Register() {
           {step === 1 && (
             <div className="grid gap-4">
               <div className="grid gap-2">
+                <label className="text-sm font-medium text-slate-700">Catégorie</label>
+                <select value={draft.category} onChange={(e) => {
+                  const cat = e.target.value;
+                  update({ category: cat, id: generateId(cat) });
+                }} className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600">
+                  <option value="">-- Sélectionner une catégorie --</option>
+                  <option value="Z">Brindilles (5-6 ans)</option>
+                  <option value="A">Louveteaux (7-8 ans)</option>
+                  <option value="B">Éclaireurs Junior (9-10 ans)</option>
+                  <option value="C">Éclaireurs (11-12 ans)</option>
+                  <option value="D">Guides (13-14 ans)</option>
+                  <option value="E">Éclaireurs Avancés (15-16 ans)</option>
+                  <option value="F">Chefs de Patrouille (17-18 ans)</option>
+                  <option value="G">Routiers (19-21 ans)</option>
+                  <option value="H">Chefs (22-30 ans)</option>
+                  <option value="X">Administrateurs</option>
+                </select>
+              </div>
+
+              <div className="grid gap-2">
                 <label className="text-sm font-medium text-slate-700">{t('first_name')}</label>
                 <input value={draft.prenom} onChange={(e) => update({ prenom: e.target.value })} className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600" />
               </div>
@@ -267,7 +287,40 @@ export default function Register() {
 
               <div className="grid gap-2">
                 <label className="text-sm font-medium text-slate-700">{t('password_label')}</label>
-                <input value={draft.password} type="password" onChange={(e) => update({ password: e.target.value })} className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600" />
+                <div className="flex items-center gap-2">
+                  <input
+                    value={draft.password}
+                    type={showPassword ? "text" : "password"}
+                    onChange={(e) => update({ password: e.target.value })}
+                    className="flex-1 h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="px-3 h-11 rounded-md border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center"
+                  >
+                    {showPassword ? '👁️' : '👁️‍🗨️'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid gap-2">
+                <label className="text-sm font-medium text-slate-700">Confirmer le mot de passe</label>
+                <div className="flex items-center gap-2">
+                  <input
+                    value={draft.password_confirm}
+                    type={showPasswordConfirm ? "text" : "password"}
+                    onChange={(e) => update({ password_confirm: e.target.value })}
+                    className="flex-1 h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPasswordConfirm(!showPasswordConfirm)}
+                    className="px-3 h-11 rounded-md border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center"
+                  >
+                    {showPasswordConfirm ? '👁️' : '👁️‍🗨️'}
+                  </button>
+                </div>
               </div>
             </div>
           )}
