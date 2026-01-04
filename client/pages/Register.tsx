@@ -256,11 +256,17 @@ export default function Register() {
           {step === 1 && (
             <div className="grid gap-4">
               <div className="grid gap-2">
-                <label className="text-sm font-medium text-slate-700">{t('first_name')}</label>
+                <div className="flex items-center justify-between gap-2">
+                  <label className="text-sm font-medium text-slate-700">{t('first_name')}</label>
+                  <label className="text-sm font-medium text-slate-700 text-right">الاسم الأول</label>
+                </div>
                 <input value={draft.prenom} onChange={(e) => update({ prenom: e.target.value })} className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600" />
               </div>
               <div className="grid gap-2">
-                <label className="text-sm font-medium text-slate-700">{t('last_name')}</label>
+                <div className="flex items-center justify-between gap-2">
+                  <label className="text-sm font-medium text-slate-700">{t('last_name')}</label>
+                  <label className="text-sm font-medium text-slate-700 text-right">اللقب</label>
+                </div>
                 <input value={draft.nom} onChange={(e) => update({ nom: e.target.value })} className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600" />
               </div>
 
