@@ -5,9 +5,11 @@ import { t } from "@/lib/i18n";
 
 type Draft = {
   id: string;
+  category: string;
   prenom: string;
   nom: string;
   password: string;
+  password_confirm: string;
   dob: string;
   cin?: string;
   phone?: string;
