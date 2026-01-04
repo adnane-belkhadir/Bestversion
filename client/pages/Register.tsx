@@ -38,23 +38,29 @@ function generateId(prefix?: string) {
 
 export default function Register() {
   const [step, setStep] = useState(1);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
   const [draft, setDraft] = useState<Draft>(() => {
+    let category = '';
     let id = generateId();
     try {
       if (typeof window !== 'undefined') {
         const params = new URLSearchParams(window.location.search);
         const cat = params.get('category');
         if (cat && /^[A-Z]$/i.test(cat)) {
-          id = generateId(cat.toUpperCase().slice(0, 1));
+          category = cat.toUpperCase().slice(0, 1);
+          id = generateId(category);
         }
       }
     } catch (e) {}
-    return { 
-      id, 
-      prenom: "", 
-      nom: "", 
-      password: "", 
-      dob: "", 
+    return {
+      id,
+      category,
+      prenom: "",
+      nom: "",
+      password: "",
+      password_confirm: "",
+      dob: "",
       cin: "",
       cellule_nom: "",
       role_cellule_nom: "",
