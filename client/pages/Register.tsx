@@ -101,7 +101,6 @@ export default function Register() {
     setError(null);
     if (step === 1) {
       const missing = [] as string[];
-      if (!draft.category) missing.push('Catégorie');
       if (!draft.prenom) missing.push('Prénom');
       if (!draft.nom) missing.push('Nom');
       if (!draft.password) missing.push('Mot de passe');
