@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import { RequestHandler } from "express";
 
 function verifyPassword(password: string, stored: string) {
   // stored format: pbkdf2_sha256$iterations$salt$derived
