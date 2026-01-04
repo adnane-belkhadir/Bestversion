@@ -223,27 +223,6 @@ export const handleRegister: RequestHandler = async (req, res) => {
     const insertedUsers = await insertUserResp.json();
     const insertedUser = Array.isArray(insertedUsers) ? insertedUsers[0] : insertedUsers;
 
-    // If category provided, assign
-    if (category) {
-      const catPayload = { user_id: id, category_code: category };
-      const insertCat = await fetch(`${supabaseUrl}/rest/v1/user_categories`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": serviceRole,
-          Authorization: `Bearer ${serviceRole}`,
-          Prefer: "return=representation",
-        },
-        body: JSON.stringify(catPayload),
-      });
-
-      if (!insertCat.ok) {
-        // Not fatal for user creation; return warning
-        const detail = await insertCat.text();
-        return res.status(201).json({ user: insertedUser, warning: "User created but failed to assign category", detail });
-      }
-    }
-
     return res.status(201).json({ user: insertedUser });
   } catch (error: any) {
     console.error("register error", error);
