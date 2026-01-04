@@ -101,11 +101,17 @@ export default function Register() {
     setError(null);
     if (step === 1) {
       const missing = [] as string[];
+      if (!draft.category) missing.push('Catégorie');
       if (!draft.prenom) missing.push('Prénom');
       if (!draft.nom) missing.push('Nom');
       if (!draft.password) missing.push('Mot de passe');
+      if (!draft.password_confirm) missing.push('Confirmation du mot de passe');
       if (missing.length) {
         setError(`Champ(s) obligatoires manquant(s) : ${missing.join(', ')}`);
+        return;
+      }
+      if (draft.password !== draft.password_confirm) {
+        setError('Les mots de passe ne correspondent pas');
         return;
       }
     }
