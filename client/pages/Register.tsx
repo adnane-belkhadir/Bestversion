@@ -167,6 +167,7 @@ export default function Register() {
     try {
       const payload: Record<string, any> = {
         id: draft.id,
+        category: draft.category || null,
         prenom: draft.prenom,
         nom: draft.nom,
         password: draft.password,
