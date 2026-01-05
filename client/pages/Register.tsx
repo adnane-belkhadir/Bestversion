@@ -40,7 +40,7 @@ export default function Register() {
   const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
   const [draft, setDraft] = useState<Draft>(() => {
     let category = '';
-    let id = generateId();
+    let id = '';
     try {
       if (typeof window !== 'undefined') {
         const params = new URLSearchParams(window.location.search);
