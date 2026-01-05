@@ -2,6 +2,7 @@ import MainLayout from "@/components/layout/MainLayout";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { t } from "@/lib/i18n";
+import { useAuth } from "@/lib/auth";
 
 export default function Login() {
   const [loading, setLoading] = useState(false);
