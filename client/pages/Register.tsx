@@ -70,6 +70,13 @@ export default function Register() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
+  // Redirect to categories if no valid category in URL
+  useEffect(() => {
+    if (!draft.category) {
+      window.location.href = '/categories';
+    }
+  }, [draft.category]);
+
   const update = (patch: Partial<Draft>) => setDraft((d) => ({ ...d, ...patch }));
 
   const maxStep = 4; // four steps: generale, personnelle, shm, tuteur
