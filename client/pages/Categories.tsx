@@ -19,20 +19,31 @@ export default function Categories() {
     <MainLayout>
       <section className="mx-auto max-w-lg">
         <div className="rounded-2xl bg-white/70 shadow-sm ring-1 ring-black/5 p-6 md:p-8">
-          <h2 className="text-xl font-semibold text-center mb-1">{t('member')}</h2>
-          <p className="text-center text-slate-600 mb-6">{t('select_category')}</p>
+          <h2 className="text-xl font-semibold text-center mb-1">
+            {t("member")}
+          </h2>
+          <p className="text-center text-slate-600 mb-6">
+            {t("select_category")}
+          </p>
 
           <div className="space-y-4">
             {groups.map((g) => (
               <Link
                 key={g.label}
-                to={{ pathname: "/inscription/generale", search: `?category=${g.label}` }}
+                to={{
+                  pathname: "/inscription/generale",
+                  search: `?category=${g.label}`,
+                }}
                 className="block rounded-lg overflow-hidden bg-white ring-1 ring-black/5 hover:shadow-md transition-shadow"
               >
-                <div className={`${g.color} p-4 text-center text-lg`}>{g.title}</div>
+                <div className={`${g.color} p-4 text-center text-lg`}>
+                  {g.title}
+                </div>
                 <div className="flex items-center justify-between p-3">
                   <div className="text-sm text-slate-600">{g.label}</div>
-                  <div className="text-sm text-slate-400">{t('category_label', { label: g.label })}</div>
+                  <div className="text-sm text-slate-400">
+                    {t("category_label", { label: g.label })}
+                  </div>
                 </div>
               </Link>
             ))}
