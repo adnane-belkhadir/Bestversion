@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 export default function Compte() {
   const { user } = useAuth();
   const [remoteUser, setRemoteUser] = useState<any | null>(null);
-  const [score, setScore] = useState<number | null>(user.monthly_score ?? null);
+  const [score, setScore] = useState<number | null>(user?.monthly_score ?? null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
