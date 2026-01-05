@@ -25,15 +25,13 @@ function generateRandomNumber() {
   return Math.floor(Math.random() * 9999) + 1;
 }
 
-function generateId(prefix?: string) {
-  const prefixes = ['Z','A','B','C','D','E','F','G','H','X'];
-  let chosen = '';
+function generateId(prefix?: string): string {
   if (prefix && typeof prefix === 'string' && /^[A-Z]$/i.test(prefix)) {
-    chosen = prefix.toUpperCase();
-  } else {
-    chosen = prefixes[Math.floor(Math.random() * prefixes.length)];
+    const chosen = prefix.toUpperCase();
+    return `${chosen}${String(generateRandomNumber()).padStart(4, "0")}`;
   }
-  return `${chosen}${String(generateRandomNumber()).padStart(4, "0")}`;
+  // If no valid prefix provided, return null - caller should handle
+  return '';
 }
 
 export default function Register() {
