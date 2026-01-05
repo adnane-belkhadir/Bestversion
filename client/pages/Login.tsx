@@ -5,6 +5,7 @@ import { t } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth";
 
 export default function Login() {
+  const { setUser } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [prefillId, setPrefillId] = useState<string>("");
@@ -51,11 +52,14 @@ export default function Login() {
         return;
       }
 
-      // success: try to persist returned user info for account page
+      // success: persist user info
       try {
         const json = parsed || JSON.parse(txt || "{}");
         const userObj = json.user || json;
         if (userObj && typeof window !== "undefined") {
+          // Store in context
+          setUser(userObj);
+          // Also store in localStorage for persistence across page reloads
           try {
             localStorage.setItem("shm_user", JSON.stringify(userObj));
           } catch (e) {
@@ -64,7 +68,8 @@ export default function Login() {
         }
       } catch (e) {}
 
-      window.location.href = "/mon-compte";
+      // Use replace to prevent back button returning to login
+      window.location.replace("/mon-compte");
     } catch (err: any) {
       setError(err?.message || "Network error");
     } finally {
