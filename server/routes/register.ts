@@ -4,7 +4,9 @@ import crypto from "crypto";
 // Helper: produce a password hash using pbkdf2
 function hashPassword(password: string) {
   const salt = crypto.randomBytes(16).toString("hex");
-  const derived = crypto.pbkdf2Sync(password, salt, 310000, 32, "sha256").toString("hex");
+  const derived = crypto
+    .pbkdf2Sync(password, salt, 310000, 32, "sha256")
+    .toString("hex");
   return `pbkdf2_sha256$310000$${salt}$${derived}`;
 }
 
@@ -14,8 +16,12 @@ export const handleRegister: RequestHandler = async (req, res) => {
     const serviceRole = process.env.SUPABASE_SERVICE_ROLE;
     // Ensure supabase config present
     if (!supabaseUrl || !serviceRole) {
-      console.error("Supabase configuration missing. SUPABASE_URL or SUPABASE_SERVICE_ROLE is not set.");
-      return res.status(500).json({ error: "Supabase configuration missing on server." });
+      console.error(
+        "Supabase configuration missing. SUPABASE_URL or SUPABASE_SERVICE_ROLE is not set.",
+      );
+      return res
+        .status(500)
+        .json({ error: "Supabase configuration missing on server." });
     }
 
     let {
@@ -27,29 +33,43 @@ export const handleRegister: RequestHandler = async (req, res) => {
       phone,
       address,
       category, // optional category code, e.g. 'C' or 'D'
-      role, // optional role code string
-      niche_id, // optional niche id
+      role_id, // optional role_id (foreign key to roles table)
+      category_id, // optional category_id (foreign key to categories table)
+      cellule_id, // optional cellule_id (foreign key to cellules table)
+      patrouille_id, // optional patrouille_id (foreign key to patrouilles table)
       cellule_nom,
       role_cellule_nom,
       patrouille_nom,
       role_patrouille_nom,
-      est_patrouille_sup
+      est_patrouille_sup,
     } = req.body as Record<string, any>;
 
     // If id not provided, generate one server-side and ensure uniqueness across app_users/users
     function randomNumber() {
       return Math.floor(Math.random() * 9999) + 1;
     }
-    function genId() {
-      const prefixes = ['Z','A','B','C','D','E','F','G','H','X'];
-      const p = prefixes[Math.floor(Math.random() * prefixes.length)];
-      return `${p}${String(randomNumber()).padStart(4, '0')}`;
+    function genId(categoryPrefix?: string) {
+      const prefixes = ["Z", "A", "B", "C", "D", "E", "F", "G", "H", "X"];
+      // Use the provided category prefix if it's valid, otherwise pick a random one
+      let p = categoryPrefix || "";
+      if (!p || typeof p !== "string" || !/^[A-Z]$/i.test(p)) {
+        p = prefixes[Math.floor(Math.random() * prefixes.length)];
+      } else {
+        p = p.toUpperCase();
+      }
+      return `${p}${String(randomNumber()).padStart(4, "0")}`;
     }
 
     async function idExists(idVal: string) {
       const urlA = `${supabaseUrl}/rest/v1/app_users?id=eq.${encodeURIComponent(idVal)}&select=id`;
       const urlB = `${supabaseUrl}/rest/v1/users?id=eq.${encodeURIComponent(idVal)}&select=id`;
-      const doGet = async (url: string) => await fetch(url, { headers: { apikey: serviceRole, Authorization: `Bearer ${serviceRole}` } });
+      const doGet = async (url: string) =>
+        await fetch(url, {
+          headers: {
+            apikey: serviceRole,
+            Authorization: `Bearer ${serviceRole}`,
+          },
+        });
       try {
         let resp = await doGet(urlA);
         if (resp.ok) {
@@ -73,13 +93,14 @@ export const handleRegister: RequestHandler = async (req, res) => {
       let attempts = 0;
       let candidate = null;
       while (attempts < MAX_ATTEMPTS) {
-        candidate = genId();
+        candidate = genId(category);
         // eslint-disable-next-line no-await-in-loop
         const exists = await idExists(candidate);
         if (!exists) break;
         attempts++;
       }
-      if (!candidate) return res.status(500).json({ error: 'Failed generating user id' });
+      if (!candidate)
+        return res.status(500).json({ error: "Failed generating user id" });
       id = candidate as string;
     }
 
@@ -92,7 +113,7 @@ export const handleRegister: RequestHandler = async (req, res) => {
 
     // If tutor provided, create tutor first to get tutor_id
     let tutor_id: number | null = null;
-    if (req.body.tutor && typeof req.body.tutor === 'object') {
+    if (req.body.tutor && typeof req.body.tutor === "object") {
       const tutorPayload = {
         type: req.body.tutor.type || null,
         prenom: req.body.tutor.prenom || null,
@@ -106,7 +127,7 @@ export const handleRegister: RequestHandler = async (req, res) => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "apikey": serviceRole,
+          apikey: serviceRole,
           Authorization: `Bearer ${serviceRole}`,
           Prefer: "return=representation",
         },
@@ -115,10 +136,12 @@ export const handleRegister: RequestHandler = async (req, res) => {
 
       if (!insertTutorResp.ok) {
         const dt = await insertTutorResp.text();
-        console.warn('Failed to create tutor:', dt);
+        console.warn("Failed to create tutor:", dt);
       } else {
         const tutorInserted = await insertTutorResp.json();
-        const t = Array.isArray(tutorInserted) ? tutorInserted[0] : tutorInserted;
+        const t = Array.isArray(tutorInserted)
+          ? tutorInserted[0]
+          : tutorInserted;
         tutor_id = t?.id ?? null;
       }
     }
@@ -132,9 +155,10 @@ export const handleRegister: RequestHandler = async (req, res) => {
       dob: dob || null,
       phone: phone || null,
       address: address || null,
-      role: role || null,
-      niche_id: niche_id || null,
-      tutor_id: tutor_id,
+      role_id: role_id || null,
+      category_id: category_id || null,
+      cellule_id: cellule_id || null,
+      patrouille_id: patrouille_id || null,
       cellule_nom: cellule_nom || null,
       role_cellule_nom: role_cellule_nom || null,
       patrouille_nom: patrouille_nom || null,
@@ -148,12 +172,15 @@ export const handleRegister: RequestHandler = async (req, res) => {
       const urlA = `${supabaseUrl}/rest/v1/app_users`;
       const urlB = `${supabaseUrl}/rest/v1/users`;
 
-      const doPostWithBody = async (url: string, bodyPayload: Record<string, any>) => {
+      const doPostWithBody = async (
+        url: string,
+        bodyPayload: Record<string, any>,
+      ) => {
         return await fetch(url, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "apikey": serviceRole,
+            apikey: serviceRole,
             Authorization: `Bearer ${serviceRole}`,
             Prefer: "return=representation",
           },
@@ -173,7 +200,11 @@ export const handleRegister: RequestHandler = async (req, res) => {
         }
 
         // Detect PostgREST missing table error and fallback to users
-        if ((respText && respText.includes("Could not find the table 'public.app_users'")) || respText.includes('PGRST205')) {
+        if (
+          (respText &&
+            respText.includes("Could not find the table 'public.app_users'")) ||
+          respText.includes("PGRST205")
+        ) {
           // Try inserting into users with the original payload first
           resp = await doPostWithBody(urlB, userPayload);
 
@@ -186,7 +217,9 @@ export const handleRegister: RequestHandler = async (req, res) => {
 
             // Try to detect missing column error and retry without that column
             // Patterns: "Could not find the column 'address'" or 'column "address" does not exist'
-            const m = respText.match(/Could not find the column '([^']+)'/) || respText.match(/column "([^"]+)" does not exist/);
+            const m =
+              respText.match(/Could not find the column '([^']+)'/) ||
+              respText.match(/column "([^"]+)" does not exist/);
             if (m && m[1]) {
               const col = m[1];
               if (col in userPayload) {
@@ -199,11 +232,19 @@ export const handleRegister: RequestHandler = async (req, res) => {
             }
 
             // If we couldn't handle the error specially, return error text
-            return { ok: false, statusText: resp.statusText, errorText: respText };
+            return {
+              ok: false,
+              statusText: resp.statusText,
+              errorText: respText,
+            };
           }
         } else {
           // For other errors when inserting into app_users, return error text
-          return { ok: false, statusText: resp.statusText, errorText: respText };
+          return {
+            ok: false,
+            statusText: resp.statusText,
+            errorText: respText,
+          };
         }
       }
 
@@ -214,32 +255,23 @@ export const handleRegister: RequestHandler = async (req, res) => {
 
     if (!insertUserResp.ok) {
       const errText = (insertUserResp as any).errorText || "Unknown error";
-      return res.status(500).json({ error: "Failed to insert user", detail: errText });
+      console.error("Insert user failed:", {
+        status: insertUserResp.statusText,
+        error: errText,
+      });
+      return res
+        .status(500)
+        .json({
+          error: "Failed to insert user",
+          detail: errText,
+          code: insertUserResp.status,
+        });
     }
 
     const insertedUsers = await insertUserResp.json();
-    const insertedUser = Array.isArray(insertedUsers) ? insertedUsers[0] : insertedUsers;
-
-    // If category provided, assign
-    if (category) {
-      const catPayload = { user_id: id, category_code: category };
-      const insertCat = await fetch(`${supabaseUrl}/rest/v1/user_categories`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": serviceRole,
-          Authorization: `Bearer ${serviceRole}`,
-          Prefer: "return=representation",
-        },
-        body: JSON.stringify(catPayload),
-      });
-
-      if (!insertCat.ok) {
-        // Not fatal for user creation; return warning
-        const detail = await insertCat.text();
-        return res.status(201).json({ user: insertedUser, warning: "User created but failed to assign category", detail });
-      }
-    }
+    const insertedUser = Array.isArray(insertedUsers)
+      ? insertedUsers[0]
+      : insertedUsers;
 
     return res.status(201).json({ user: insertedUser });
   } catch (error: any) {

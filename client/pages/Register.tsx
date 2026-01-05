@@ -5,9 +5,11 @@ import { t } from "@/lib/i18n";
 
 type Draft = {
   id: string;
+  category: string;
   prenom: string;
   nom: string;
   password: string;
+  password_confirm: string;
   dob: string;
   cin?: string;
   phone?: string;
@@ -23,48 +25,60 @@ function generateRandomNumber() {
   return Math.floor(Math.random() * 9999) + 1;
 }
 
-function generateId(prefix?: string) {
-  const prefixes = ['Z','A','B','C','D','E','F','G','H','X'];
-  let chosen = '';
-  if (prefix && typeof prefix === 'string' && /^[A-Z]$/i.test(prefix)) {
-    chosen = prefix.toUpperCase();
-  } else {
-    chosen = prefixes[Math.floor(Math.random() * prefixes.length)];
+function generateId(prefix?: string): string {
+  if (prefix && typeof prefix === "string" && /^[A-Z]$/i.test(prefix)) {
+    const chosen = prefix.toUpperCase();
+    return `${chosen}${String(generateRandomNumber()).padStart(4, "0")}`;
   }
-  return `${chosen}${String(generateRandomNumber()).padStart(4, "0")}`;
+  // If no valid prefix provided, return null - caller should handle
+  return "";
 }
 
 export default function Register() {
   const [step, setStep] = useState(1);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
   const [draft, setDraft] = useState<Draft>(() => {
-    let id = generateId();
+    let category = "";
+    let id = "";
     try {
-      if (typeof window !== 'undefined') {
+      if (typeof window !== "undefined") {
         const params = new URLSearchParams(window.location.search);
-        const cat = params.get('category');
+        const cat = params.get("category");
         if (cat && /^[A-Z]$/i.test(cat)) {
-          id = generateId(cat.toUpperCase().slice(0, 1));
+          category = cat.toUpperCase().slice(0, 1);
+          id = generateId(category);
         }
       }
     } catch (e) {}
-    return { 
-      id, 
-      prenom: "", 
-      nom: "", 
-      password: "", 
-      dob: "", 
+    return {
+      id,
+      category,
+      prenom: "",
+      nom: "",
+      password: "",
+      password_confirm: "",
+      dob: "",
       cin: "",
       cellule_nom: "",
       role_cellule_nom: "",
       patrouille_nom: "",
       role_patrouille_nom: "",
-      est_patrouille_sup: false
+      est_patrouille_sup: false,
     };
   });
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const update = (patch: Partial<Draft>) => setDraft((d) => ({ ...d, ...patch }));
+  // Redirect to categories if no valid category in URL
+  useEffect(() => {
+    if (!draft.category) {
+      window.location.href = "/categories";
+    }
+  }, [draft.category]);
+
+  const update = (patch: Partial<Draft>) =>
+    setDraft((d) => ({ ...d, ...patch }));
 
   const maxStep = 4; // four steps: generale, personnelle, shm, tuteur
 
@@ -75,17 +89,22 @@ export default function Register() {
     const year = parseInt(parts[0], 10);
     const month = parseInt(parts[1], 10);
     const day = parseInt(parts[2], 10);
-    if (Number.isNaN(year) || Number.isNaN(month) || Number.isNaN(day)) return false;
+    if (Number.isNaN(year) || Number.isNaN(month) || Number.isNaN(day))
+      return false;
     const now = new Date();
     const currentYear = now.getFullYear();
-    const minY = typeof minYear === 'number' ? minYear : 1900;
-    const maxY = typeof maxYear === 'number' ? maxYear : currentYear;
+    const minY = typeof minYear === "number" ? minYear : 1900;
+    const maxY = typeof maxYear === "number" ? maxYear : currentYear;
     if (year < minY || year > maxY) {
-      console.debug('DOB out of range', { year, min: minY, max: maxY });
+      console.debug("DOB out of range", { year, min: minY, max: maxY });
       return false;
     }
     const d = new Date(year, month - 1, day);
-    return d.getFullYear() === year && d.getMonth() === month - 1 && d.getDate() === day;
+    return (
+      d.getFullYear() === year &&
+      d.getMonth() === month - 1 &&
+      d.getDate() === day
+    );
   }
 
   function next() {
@@ -93,11 +112,16 @@ export default function Register() {
     setError(null);
     if (step === 1) {
       const missing = [] as string[];
-      if (!draft.prenom) missing.push('Prénom');
-      if (!draft.nom) missing.push('Nom');
-      if (!draft.password) missing.push('Mot de passe');
+      if (!draft.prenom) missing.push("Prénom");
+      if (!draft.nom) missing.push("Nom");
+      if (!draft.password) missing.push("Mot de passe");
+      if (!draft.password_confirm) missing.push("Confirmation du mot de passe");
       if (missing.length) {
-        setError(`Champ(s) obligatoires manquant(s) : ${missing.join(', ')}`);
+        setError(`Champ(s) obligatoires manquant(s) : ${missing.join(", ")}`);
+        return;
+      }
+      if (draft.password !== draft.password_confirm) {
+        setError("Les mots de passe ne correspondent pas");
         return;
       }
     }
@@ -108,7 +132,7 @@ export default function Register() {
       const minYear = 1941;
       const maxYear = currentYear - 1;
       if (!isValidDobRange(draft.dob, minYear, maxYear)) {
-        setError(`${t('dob_invalid')} (${minYear} - ${maxYear})`);
+        setError(`${t("dob_invalid")} (${minYear} - ${maxYear})`);
         return;
       }
     }
@@ -125,13 +149,14 @@ export default function Register() {
     // visible validation for required fields (all required except patrouille_sup)
     setError(null);
     const missingBasics = [] as string[];
-    if (!draft.id) missingBasics.push('ID');
-    if (!draft.prenom) missingBasics.push('Prénom');
-    if (!draft.nom) missingBasics.push('Nom');
-    if (!draft.password) missingBasics.push('Mot de passe');
-    if (!draft.cin && (!((draft as any).tutor && (draft as any).tutor.cin))) missingBasics.push('CIN');
+    if (!draft.id) missingBasics.push("ID");
+    if (!draft.prenom) missingBasics.push("Prénom");
+    if (!draft.nom) missingBasics.push("Nom");
+    if (!draft.password) missingBasics.push("Mot de passe");
+    if (!draft.cin && !((draft as any).tutor && (draft as any).tutor.cin))
+      missingBasics.push("CIN");
     if (missingBasics.length) {
-      setError(`Informations incomplètes: ${missingBasics.join(', ')}`);
+      setError(`Informations incomplètes: ${missingBasics.join(", ")}`);
       return;
     }
     const now = new Date();
@@ -139,20 +164,21 @@ export default function Register() {
     const minYear = 1941;
     const maxYear = currentYear - 1;
     if (!isValidDobRange(draft.dob, minYear, maxYear)) {
-      setError(`${t('dob_invalid')} (${minYear} - ${maxYear})`);
+      setError(`${t("dob_invalid")} (${minYear} - ${maxYear})`);
       return;
     }
     const missingContact = [] as string[];
-    if (!draft.phone) missingContact.push('Téléphone');
-    if (!draft.address) missingContact.push('Adresse');
+    if (!draft.phone) missingContact.push("Téléphone");
+    if (!draft.address) missingContact.push("Adresse");
     if (missingContact.length) {
-      setError(`Veuillez renseigner : ${missingContact.join(', ')}`);
+      setError(`Veuillez renseigner : ${missingContact.join(", ")}`);
       return;
     }
 
     try {
       const payload: Record<string, any> = {
         id: draft.id,
+        category: draft.category || null,
         prenom: draft.prenom,
         nom: draft.nom,
         password: draft.password,
@@ -168,15 +194,16 @@ export default function Register() {
       };
 
       // include tutor information if provided
-      if ((draft as any).tutor && typeof (draft as any).tutor === 'object') {
+      if ((draft as any).tutor && typeof (draft as any).tutor === "object") {
         payload.tutor = (draft as any).tutor;
       }
 
       setLoading(true);
       let resp: Response | null = null;
       try {
-        const base = (import.meta as any).env?.VITE_API_BASE || window.location.origin;
-        const url = `${base.replace(/\/$/, '')}/api/register`;
+        const base =
+          (import.meta as any).env?.VITE_API_BASE || window.location.origin;
+        const url = `${base.replace(/\/$/, "")}/api/register`;
         resp = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -184,7 +211,9 @@ export default function Register() {
         });
       } catch (err: any) {
         console.error("Network error while calling /api/register", err);
-        setError("Erreur réseau : impossible de joindre le serveur. Vérifiez votre connexion ou réessayez plus tard.");
+        setError(
+          "Erreur réseau : impossible de joindre le serveur. Vérifiez votre connexion ou réessayez plus tard.",
+        );
         setLoading(false);
         return;
       }
@@ -194,14 +223,22 @@ export default function Register() {
         try {
           const txt = await r.text();
           let parsed: any = null;
-          try { parsed = JSON.parse(txt); } catch (e) { parsed = null; }
+          try {
+            parsed = JSON.parse(txt);
+          } catch (e) {
+            parsed = null;
+          }
           return { txt, parsed };
         } catch (err: any) {
           // try clone (may work if original stream was read elsewhere)
           try {
             const txt = await r.clone().text();
             let parsed: any = null;
-            try { parsed = JSON.parse(txt); } catch (e) { parsed = null; }
+            try {
+              parsed = JSON.parse(txt);
+            } catch (e) {
+              parsed = null;
+            }
             return { txt, parsed };
           } catch (inner) {
             return { txt: null, parsed: null };
@@ -212,7 +249,10 @@ export default function Register() {
       const { txt, parsed } = await readResp(resp);
 
       if (!resp.ok) {
-        const msg = (parsed && (parsed.detail || parsed.error)) || txt || `HTTP ${resp.status}`;
+        const msg =
+          (parsed && (parsed.detail || parsed.error)) ||
+          txt ||
+          `HTTP ${resp.status}`;
         console.error("Register failed:", msg);
         setError(`Erreur serveur: ${msg}`);
         setLoading(false);
@@ -232,8 +272,12 @@ export default function Register() {
         <div className="rounded-2xl bg-white/70 shadow-sm ring-1 ring-black/5 p-6 md:p-8">
           <div className="mb-4 flex items-baseline justify-between">
             <div>
-              <h1 className="text-2xl md:text-3xl font-bold text-slate-800">{t('create_account')}</h1>
-              <p className="text-slate-600 mt-1">{t('step_of', { step, total: maxStep })}</p>
+              <h1 className="text-2xl md:text-3xl font-bold text-slate-800">
+                {t("create_account")}
+              </h1>
+              <p className="text-slate-600 mt-1">
+                {t("step_of", { step, total: maxStep })}
+              </p>
             </div>
           </div>
 
@@ -242,100 +286,233 @@ export default function Register() {
           {step === 1 && (
             <div className="grid gap-4">
               <div className="grid gap-2">
-                <label className="text-sm font-medium text-slate-700">{t('first_name')}</label>
-                <input value={draft.prenom} onChange={(e) => update({ prenom: e.target.value })} className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600" />
+                <div className="flex items-center gap-2">
+                  <label className="text-sm font-medium text-slate-700">
+                    Prénom
+                  </label>
+                  <label className="text-sm font-medium text-slate-700">
+                    الاسم الأول
+                  </label>
+                </div>
+                <input
+                  value={draft.prenom}
+                  onChange={(e) => update({ prenom: e.target.value })}
+                  className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+                />
               </div>
               <div className="grid gap-2">
-                <label className="text-sm font-medium text-slate-700">{t('last_name')}</label>
-                <input value={draft.nom} onChange={(e) => update({ nom: e.target.value })} className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600" />
+                <div className="flex items-center gap-2">
+                  <label className="text-sm font-medium text-slate-700">
+                    Nom
+                  </label>
+                  <label className="text-sm font-medium text-slate-700">
+                    اللقب
+                  </label>
+                </div>
+                <input
+                  value={draft.nom}
+                  onChange={(e) => update({ nom: e.target.value })}
+                  className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+                />
               </div>
 
               <div className="grid gap-2">
-                <label className="text-sm font-medium text-slate-700">{t('password_label')}</label>
-                <input value={draft.password} type="password" onChange={(e) => update({ password: e.target.value })} className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600" />
+                <div className="flex items-center gap-2">
+                  <label className="text-sm font-medium text-slate-700">
+                    Mot de passe
+                  </label>
+                  <label className="text-sm font-medium text-slate-700">
+                    كلمة المرور
+                  </label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    value={draft.password}
+                    type={showPassword ? "text" : "password"}
+                    onChange={(e) => update({ password: e.target.value })}
+                    className="flex-1 h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="px-3 h-11 rounded-md border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center"
+                  >
+                    {showPassword ? "👁️" : "👁️‍🗨️"}
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid gap-2">
+                <div className="flex items-center gap-2">
+                  <label className="text-sm font-medium text-slate-700">
+                    Confirmer le mot de passe
+                  </label>
+                  <label className="text-sm font-medium text-slate-700">
+                    تأكيد كلمة المرور
+                  </label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    value={draft.password_confirm}
+                    type={showPasswordConfirm ? "text" : "password"}
+                    onChange={(e) =>
+                      update({ password_confirm: e.target.value })
+                    }
+                    className="flex-1 h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPasswordConfirm(!showPasswordConfirm)}
+                    className="px-3 h-11 rounded-md border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center"
+                  >
+                    {showPasswordConfirm ? "👁️" : "👁️‍🗨️"}
+                  </button>
+                </div>
               </div>
             </div>
           )}
 
           {step === 2 && (
             <div>
-              <h3 className="font-semibold text-lg mb-3">{t('personal_data_title')}</h3>
+              <h3 className="font-semibold text-lg mb-3">
+                {t("personal_data_title")}
+              </h3>
               <div className="grid gap-3">
                 <div className="grid grid-cols-3 gap-2">
-                  <input type="number" placeholder={t('day_placeholder')} className="h-11 rounded-md border border-slate-200 bg-white px-3" onChange={(e) => update({ dob: `${draft.dob.split('-')[0] || ''}-${draft.dob.split('-')[1] || ''}-${String(e.target.value).padStart(2,'0')}` })} />
-                  <select className="h-11 rounded-md border border-slate-200 bg-white px-3" onChange={(e) => update({ dob: `${draft.dob.split('-')[0] || ''}-${String(e.target.value).padStart(2,'0')}-${draft.dob.split('-')[2] || ''}` })}>
-                    <option value="">{t('month_label')}</option>
-                    <option value="01">{t('january')}</option>
-                    <option value="02">{t('february')}</option>
-                    <option value="03">{t('march')}</option>
-                    <option value="04">{t('april')}</option>
-                    <option value="05">{t('may')}</option>
-                    <option value="06">{t('june')}</option>
-                    <option value="07">{t('july')}</option>
-                    <option value="08">{t('august')}</option>
-                    <option value="09">{t('september')}</option>
-                    <option value="10">{t('october')}</option>
-                    <option value="11">{t('november')}</option>
-                    <option value="12">{t('december')}</option>
+                  <input
+                    type="number"
+                    placeholder={t("day_placeholder")}
+                    className="h-11 rounded-md border border-slate-200 bg-white px-3"
+                    onChange={(e) =>
+                      update({
+                        dob: `${draft.dob.split("-")[0] || ""}-${draft.dob.split("-")[1] || ""}-${String(e.target.value).padStart(2, "0")}`,
+                      })
+                    }
+                  />
+                  <select
+                    className="h-11 rounded-md border border-slate-200 bg-white px-3"
+                    onChange={(e) =>
+                      update({
+                        dob: `${draft.dob.split("-")[0] || ""}-${String(e.target.value).padStart(2, "0")}-${draft.dob.split("-")[2] || ""}`,
+                      })
+                    }
+                  >
+                    <option value="">{t("month_label")}</option>
+                    <option value="01">{t("january")}</option>
+                    <option value="02">{t("february")}</option>
+                    <option value="03">{t("march")}</option>
+                    <option value="04">{t("april")}</option>
+                    <option value="05">{t("may")}</option>
+                    <option value="06">{t("june")}</option>
+                    <option value="07">{t("july")}</option>
+                    <option value="08">{t("august")}</option>
+                    <option value="09">{t("september")}</option>
+                    <option value="10">{t("october")}</option>
+                    <option value="11">{t("november")}</option>
+                    <option value="12">{t("december")}</option>
                   </select>
-                  <input type="number" placeholder={t('year_placeholder')} className="h-11 rounded-md border border-slate-200 bg-white px-3" onChange={(e) => update({ dob: `${String(e.target.value)}-${draft.dob.split('-')[1] || ''}-${draft.dob.split('-')[2] || ''}` })} />
+                  <input
+                    type="number"
+                    placeholder={t("year_placeholder")}
+                    className="h-11 rounded-md border border-slate-200 bg-white px-3"
+                    onChange={(e) =>
+                      update({
+                        dob: `${String(e.target.value)}-${draft.dob.split("-")[1] || ""}-${draft.dob.split("-")[2] || ""}`,
+                      })
+                    }
+                  />
                 </div>
-                <input placeholder={t('phone_label')} inputMode="tel" type="tel" className="h-11 rounded-md border border-slate-200 bg-white px-3" onChange={(e) => update({ phone: e.target.value })} />
-                <input placeholder={t('address_label')} className="h-11 rounded-md border border-slate-200 bg-white px-3" onChange={(e) => update({ address: e.target.value })} />
-                <input placeholder={t('cin')} className="h-11 rounded-md border border-slate-200 bg-white px-3" onChange={(e) => update({ cin: e.target.value })} />
+                <input
+                  placeholder={t("phone_label")}
+                  inputMode="tel"
+                  type="tel"
+                  className="h-11 rounded-md border border-slate-200 bg-white px-3"
+                  onChange={(e) => update({ phone: e.target.value })}
+                />
+                <input
+                  placeholder={t("address_label")}
+                  className="h-11 rounded-md border border-slate-200 bg-white px-3"
+                  onChange={(e) => update({ address: e.target.value })}
+                />
+                <input
+                  placeholder={t("cin")}
+                  className="h-11 rounded-md border border-slate-200 bg-white px-3"
+                  onChange={(e) => update({ cin: e.target.value })}
+                />
               </div>
             </div>
           )}
 
           {step === 3 && (
             <div>
-              <h3 className="font-semibold text-lg mb-3">{t('shm_data_step')}</h3>
+              <h3 className="font-semibold text-lg mb-3">
+                {t("shm_data_step")}
+              </h3>
               <div className="grid gap-4">
                 <div className="grid gap-2">
-                  <label className="text-sm font-medium text-slate-700">{t('cellule_label')}</label>
-                  <input 
-                    placeholder={t('cellule_label')}
-                    value={draft.cellule_nom || ''} 
-                    onChange={(e) => update({ cellule_nom: e.target.value })} 
-                    className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600" 
+                  <label className="text-sm font-medium text-slate-700">
+                    {t("cellule_label")}
+                  </label>
+                  <input
+                    placeholder={t("cellule_label")}
+                    value={draft.cellule_nom || ""}
+                    onChange={(e) => update({ cellule_nom: e.target.value })}
+                    className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
                   />
                 </div>
                 <div className="grid gap-2">
-                  <label className="text-sm font-medium text-slate-700">{t('role_cellule_label')}</label>
-                  <input 
-                    placeholder={t('role_cellule_label')}
-                    value={draft.role_cellule_nom || ''} 
-                    onChange={(e) => update({ role_cellule_nom: e.target.value })} 
-                    className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600" 
+                  <label className="text-sm font-medium text-slate-700">
+                    {t("role_cellule_label")}
+                  </label>
+                  <input
+                    placeholder={t("role_cellule_label")}
+                    value={draft.role_cellule_nom || ""}
+                    onChange={(e) =>
+                      update({ role_cellule_nom: e.target.value })
+                    }
+                    className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
                   />
                 </div>
                 <div className="grid gap-2">
-                  <label className="text-sm font-medium text-slate-700">{t('patrouille_label')}</label>
-                  <input 
-                    placeholder={t('patrouille_label')}
-                    value={draft.patrouille_nom || ''} 
-                    onChange={(e) => update({ patrouille_nom: e.target.value })} 
-                    className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600" 
+                  <label className="text-sm font-medium text-slate-700">
+                    {t("patrouille_label")}
+                  </label>
+                  <input
+                    placeholder={t("patrouille_label")}
+                    value={draft.patrouille_nom || ""}
+                    onChange={(e) => update({ patrouille_nom: e.target.value })}
+                    className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
                   />
                 </div>
                 <div className="grid gap-2">
-                  <label className="text-sm font-medium text-slate-700">{t('role_patrouille_label')}</label>
-                  <input 
-                    placeholder={t('role_patrouille_label')}
-                    value={draft.role_patrouille_nom || ''} 
-                    onChange={(e) => update({ role_patrouille_nom: e.target.value })} 
-                    className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600" 
+                  <label className="text-sm font-medium text-slate-700">
+                    {t("role_patrouille_label")}
+                  </label>
+                  <input
+                    placeholder={t("role_patrouille_label")}
+                    value={draft.role_patrouille_nom || ""}
+                    onChange={(e) =>
+                      update({ role_patrouille_nom: e.target.value })
+                    }
+                    className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
                   />
                 </div>
                 <div className="flex items-center gap-2">
-                  <input 
+                  <input
                     id="patrouille_sup"
-                    type="checkbox" 
-                    checked={draft.est_patrouille_sup || false} 
-                    onChange={(e) => update({ est_patrouille_sup: e.target.checked })} 
+                    type="checkbox"
+                    checked={draft.est_patrouille_sup || false}
+                    onChange={(e) =>
+                      update({ est_patrouille_sup: e.target.checked })
+                    }
                     className="w-4 h-4 rounded border-slate-200"
                   />
-                  <label htmlFor="patrouille_sup" className="text-sm font-medium text-slate-700">{t('patrouille_sup_label')}</label>
+                  <label
+                    htmlFor="patrouille_sup"
+                    className="text-sm font-medium text-slate-700"
+                  >
+                    {t("patrouille_sup_label")}
+                  </label>
                 </div>
               </div>
             </div>
@@ -343,31 +520,138 @@ export default function Register() {
 
           {step === 4 && (
             <div>
-              <h3 className="font-semibold text-lg mb-3">{t('tutor_data_title')}</h3>
-              <div className="grid gap-2">
-                <div className="grid grid-cols-2 gap-2">
-                  <input placeholder={t('tutor_first_name')} className="h-11 rounded-md border border-slate-200 bg-white px-3" onChange={(e) => update({ tutor: { ...(draft as any).tutor, prenom: e.target.value } })} />
-                  <input placeholder={t('tutor_last_name')} className="h-11 rounded-md border border-slate-200 bg-white px-3" onChange={(e) => update({ tutor: { ...(draft as any).tutor, nom: e.target.value } })} />
+              <h3 className="font-semibold text-lg mb-3">
+                {t("tutor_data_title")}
+              </h3>
+              <div className="grid gap-4">
+                <div className="grid gap-2">
+                  <div className="flex items-center gap-2">
+                    <label className="text-sm font-medium text-slate-700">
+                      Prénom tuteur
+                    </label>
+                    <label className="text-sm font-medium text-slate-700">
+                      اسم الولي
+                    </label>
+                  </div>
+                  <input
+                    value={(draft as any).tutor?.prenom || ""}
+                    className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+                    onChange={(e) =>
+                      update({
+                        tutor: {
+                          ...(draft as any).tutor,
+                          prenom: e.target.value,
+                        },
+                      })
+                    }
+                  />
                 </div>
-                <div className="grid grid-cols-2 gap-2">
-                  <input placeholder={t('tutor_cin')} className="h-11 rounded-md border border-slate-200 bg-white px-3" onChange={(e) => update({ tutor: { ...(draft as any).tutor, cin: e.target.value } })} />
-                  <input placeholder={t('phone_tutor_label')} className="h-11 rounded-md border border-slate-200 bg-white px-3" onChange={(e) => update({ tutor: { ...(draft as any).tutor, phone: e.target.value } })} />
+                <div className="grid gap-2">
+                  <div className="flex items-center gap-2">
+                    <label className="text-sm font-medium text-slate-700">
+                      Nom tuteur
+                    </label>
+                    <label className="text-sm font-medium text-slate-700">
+                      لقب الولي
+                    </label>
+                  </div>
+                  <input
+                    value={(draft as any).tutor?.nom || ""}
+                    className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+                    onChange={(e) =>
+                      update({
+                        tutor: { ...(draft as any).tutor, nom: e.target.value },
+                      })
+                    }
+                  />
                 </div>
-                <select className="h-11 rounded-md border border-slate-200 bg-white px-3" onChange={(e) => update({ tutor: { ...(draft as any).tutor, type: e.target.value } })}>
-                  <option value="">{t('tutor_type_label')}</option>
-                  <option value="parent">{t('tutor_type_parent')}</option>
-                  <option value="tuteur">{t('tutor_type_guardian')}</option>
-                </select>
+                <div className="grid gap-2">
+                  <label className="text-sm font-medium text-slate-700">
+                    {t("tutor_cin")}
+                  </label>
+                  <input
+                    value={(draft as any).tutor?.cin || ""}
+                    className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+                    onChange={(e) =>
+                      update({
+                        tutor: { ...(draft as any).tutor, cin: e.target.value },
+                      })
+                    }
+                  />
+                </div>
+                <div className="grid gap-2">
+                  <label className="text-sm font-medium text-slate-700">
+                    {t("phone_tutor_label")}
+                  </label>
+                  <input
+                    value={(draft as any).tutor?.phone || ""}
+                    className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+                    onChange={(e) =>
+                      update({
+                        tutor: {
+                          ...(draft as any).tutor,
+                          phone: e.target.value,
+                        },
+                      })
+                    }
+                  />
+                </div>
+                <div className="grid gap-2">
+                  <label className="text-sm font-medium text-slate-700">
+                    {t("tutor_type_label")}
+                  </label>
+                  <select
+                    value={(draft as any).tutor?.type || ""}
+                    className="h-11 rounded-md border border-slate-200 bg-white px-3 outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+                    onChange={(e) =>
+                      update({
+                        tutor: {
+                          ...(draft as any).tutor,
+                          type: e.target.value,
+                        },
+                      })
+                    }
+                  >
+                    <option value="">{t("tutor_type_label")}</option>
+                    <option value="parent">{t("tutor_type_parent")}</option>
+                    <option value="tuteur">{t("tutor_type_guardian")}</option>
+                  </select>
+                </div>
               </div>
             </div>
           )}
 
           <div className="flex items-center justify-between gap-4 pt-4">
-            <a href="/se-connecter" className="text-slate-600 hover:text-slate-900">{t('already_have_account')}</a>
+            <a
+              href="/se-connecter"
+              className="text-slate-600 hover:text-slate-900"
+            >
+              {t("already_have_account")}
+            </a>
             <div className="flex items-center gap-3">
-              {step > 1 && <Button variant="outline" onClick={prev} disabled={loading}>{t('previous_button')}</Button>}
-              {step < maxStep && <Button onClick={next} className="bg-violet-600 hover:bg-violet-700" disabled={loading}>{t('next_button')}</Button>}
-              {step === maxStep && <Button onClick={finish} className="bg-violet-600 hover:bg-violet-700" disabled={loading}>{loading ? t('registering') : t('create_account_button')}</Button>}
+              {step > 1 && (
+                <Button variant="outline" onClick={prev} disabled={loading}>
+                  {t("previous_button")}
+                </Button>
+              )}
+              {step < maxStep && (
+                <Button
+                  onClick={next}
+                  className="bg-violet-600 hover:bg-violet-700"
+                  disabled={loading}
+                >
+                  {t("next_button")}
+                </Button>
+              )}
+              {step === maxStep && (
+                <Button
+                  onClick={finish}
+                  className="bg-violet-600 hover:bg-violet-700"
+                  disabled={loading}
+                >
+                  {loading ? t("registering") : t("create_account_button")}
+                </Button>
+              )}
             </div>
           </div>
         </div>

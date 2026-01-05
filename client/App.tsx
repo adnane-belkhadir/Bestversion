@@ -29,14 +29,22 @@ import Membres from "./pages/Membres";
 import Activites from "./pages/Activites";
 import Support from "./pages/Support";
 import Chefs from "./pages/Chefs";
-import { useAuth } from "./lib/auth";
+import { useAuth, AuthProvider } from "./lib/auth";
 
 const queryClient = new QueryClient();
 
 // Route guard component that redirects unauthenticated users to login
 function ProtectedRoute({ element }: { element: React.ReactNode }) {
-  const { user } = useAuth();
-  const isAuthenticated = user?.id && user?.external_code;
+  const { user, loading } = useAuth();
+  const isAuthenticated = user?.id;
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        Loading...
+      </div>
+    );
+  }
 
   if (!isAuthenticated) {
     return <Navigate to="/se-connecter" replace />;
@@ -47,47 +55,97 @@ function ProtectedRoute({ element }: { element: React.ReactNode }) {
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          {/* Public routes */}
-          <Route path="/" element={<Index />} />
-          <Route path="/se-connecter" element={<Login />} />
-          <Route path="/inscription/generale" element={<Register />} />
-          <Route path="/register-chef" element={<RegisterChef />} />
-          <Route path="/creer-un-compte" element={<Register />} />
-          <Route path="/creer-un-chef" element={<RegisterChef />} />
-          <Route path="/categories" element={<Categories />} />
-          <Route path="/reset-password" element={<ResetPassword />} />
+    <AuthProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            {/* Public routes */}
+            <Route path="/" element={<Index />} />
+            <Route path="/se-connecter" element={<Login />} />
+            <Route path="/inscription/generale" element={<Register />} />
+            <Route path="/register-chef" element={<RegisterChef />} />
+            <Route path="/creer-un-compte" element={<Register />} />
+            <Route path="/creer-un-chef" element={<RegisterChef />} />
+            <Route path="/categories" element={<Categories />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
 
-          {/* Legacy route redirect */}
-          <Route path="/connexion" element={<Navigate to="/se-connecter" replace />} />
-          <Route path="/register" element={<Navigate to="/inscription/generale" replace />} />
+            {/* Legacy route redirect */}
+            <Route
+              path="/connexion"
+              element={<Navigate to="/se-connecter" replace />}
+            />
+            <Route
+              path="/register"
+              element={<Navigate to="/inscription/generale" replace />}
+            />
 
-          {/* Authenticated area - protected routes */}
-          <Route path="/mon-compte" element={<ProtectedRoute element={<Compte />} />} />
-          <Route path="/compte" element={<Navigate to="/mon-compte" replace />} />
-          <Route path="/compte-chef" element={<ProtectedRoute element={<CompteChef />} />} />
-          <Route path="/compte-cree" element={<CompteCree />} />
-          <Route path="/programme" element={<ProtectedRoute element={<Programme />} />} />
-          <Route path="/anachid" element={<ProtectedRoute element={<Anachid />} />} />
-          <Route path="/frida" element={<ProtectedRoute element={<Frida />} />} />
-          <Route path="/audio-tracks" element={<ProtectedRoute element={<AudioTracks />} />} />
-          <Route path="/rapports" element={<ProtectedRoute element={<Rapports />} />} />
-          <Route path="/marketplace" element={<ProtectedRoute element={<Marketplace />} />} />
-          <Route path="/idees" element={<ProtectedRoute element={<Idees />} />} />
-          <Route path="/membres" element={<ProtectedRoute element={<Membres />} />} />
-          <Route path="/chefs" element={<ProtectedRoute element={<Chefs />} />} />
-          <Route path="/activites" element={<ProtectedRoute element={<Activites />} />} />
-          <Route path="/support" element={<ProtectedRoute element={<Support />} />} />
+            {/* Authenticated area - protected routes */}
+            <Route
+              path="/mon-compte"
+              element={<ProtectedRoute element={<Compte />} />}
+            />
+            <Route
+              path="/compte"
+              element={<Navigate to="/mon-compte" replace />}
+            />
+            <Route
+              path="/compte-chef"
+              element={<ProtectedRoute element={<CompteChef />} />}
+            />
+            <Route path="/compte-cree" element={<CompteCree />} />
+            <Route
+              path="/programme"
+              element={<ProtectedRoute element={<Programme />} />}
+            />
+            <Route
+              path="/anachid"
+              element={<ProtectedRoute element={<Anachid />} />}
+            />
+            <Route
+              path="/frida"
+              element={<ProtectedRoute element={<Frida />} />}
+            />
+            <Route
+              path="/audio-tracks"
+              element={<ProtectedRoute element={<AudioTracks />} />}
+            />
+            <Route
+              path="/rapports"
+              element={<ProtectedRoute element={<Rapports />} />}
+            />
+            <Route
+              path="/marketplace"
+              element={<ProtectedRoute element={<Marketplace />} />}
+            />
+            <Route
+              path="/idees"
+              element={<ProtectedRoute element={<Idees />} />}
+            />
+            <Route
+              path="/membres"
+              element={<ProtectedRoute element={<Membres />} />}
+            />
+            <Route
+              path="/chefs"
+              element={<ProtectedRoute element={<Chefs />} />}
+            />
+            <Route
+              path="/activites"
+              element={<ProtectedRoute element={<Activites />} />}
+            />
+            <Route
+              path="/support"
+              element={<ProtectedRoute element={<Support />} />}
+            />
 
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </AuthProvider>
   </QueryClientProvider>
 );
 
