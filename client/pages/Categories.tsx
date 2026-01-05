@@ -26,7 +26,7 @@ export default function Categories() {
             {groups.map((g) => (
               <Link
                 key={g.label}
-                to={{ pathname: "/se-connecter", search: `?category=${g.label}` }}
+                to={{ pathname: "/inscription/generale", search: `?category=${g.label}` }}
                 className="block rounded-lg overflow-hidden bg-white ring-1 ring-black/5 hover:shadow-md transition-shadow"
               >
                 <div className={`${g.color} p-4 text-center text-lg`}>{g.title}</div>
