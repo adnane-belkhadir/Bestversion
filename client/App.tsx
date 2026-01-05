@@ -29,14 +29,18 @@ import Membres from "./pages/Membres";
 import Activites from "./pages/Activites";
 import Support from "./pages/Support";
 import Chefs from "./pages/Chefs";
-import { useAuth } from "./lib/auth";
+import { useAuth, AuthProvider } from "./lib/auth";
 
 const queryClient = new QueryClient();
 
 // Route guard component that redirects unauthenticated users to login
 function ProtectedRoute({ element }: { element: React.ReactNode }) {
-  const { user } = useAuth();
-  const isAuthenticated = user?.id && user?.external_code;
+  const { user, loading } = useAuth();
+  const isAuthenticated = user?.id;
+
+  if (loading) {
+    return <div className="flex items-center justify-center min-h-screen">Loading...</div>;
+  }
 
   if (!isAuthenticated) {
     return <Navigate to="/se-connecter" replace />;
