@@ -42,9 +42,15 @@ export const handleRegister: RequestHandler = async (req, res) => {
     function randomNumber() {
       return Math.floor(Math.random() * 9999) + 1;
     }
-    function genId() {
+    function genId(categoryPrefix?: string) {
       const prefixes = ['Z','A','B','C','D','E','F','G','H','X'];
-      const p = prefixes[Math.floor(Math.random() * prefixes.length)];
+      // Use the provided category prefix if it's valid, otherwise pick a random one
+      let p = categoryPrefix || '';
+      if (!p || typeof p !== 'string' || !/^[A-Z]$/i.test(p)) {
+        p = prefixes[Math.floor(Math.random() * prefixes.length)];
+      } else {
+        p = p.toUpperCase();
+      }
       return `${p}${String(randomNumber()).padStart(4, '0')}`;
     }
 
