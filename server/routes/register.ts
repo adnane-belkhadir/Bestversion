@@ -81,7 +81,7 @@ export const handleRegister: RequestHandler = async (req, res) => {
       let attempts = 0;
       let candidate = null;
       while (attempts < MAX_ATTEMPTS) {
-        candidate = genId();
+        candidate = genId(category);
         // eslint-disable-next-line no-await-in-loop
         const exists = await idExists(candidate);
         if (!exists) break;
